@@ -34,6 +34,14 @@ header{background:#080808;z-index:20}header .brand img,.sc-sidebar-brand img{mas
 .theory{background:#191919}.theory .steps{margin:1rem 0 1.5rem;padding:0;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.theory .steps li{margin:0;padding:.85rem;background:#202020;border:1px solid #454545;border-radius:.8rem;min-width:0;display:flex;flex-direction:column;gap:.55rem}.step-heading{display:flex;gap:.55rem;align-items:center}.step-heading h4{margin:0;font-size:1rem}.step-number{background:#c92332;color:white;font-weight:800;border-radius:.42rem;min-width:1.7rem;text-align:center}.theory .steps p{margin:0;color:#dedad2;font-size:.9rem;line-height:1.45}.step-visual{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;min-height:4rem;background:#141414;border-radius:.55rem;color:#f7f5f0;padding:.4rem}.chip-math,.mini-rail,.arrows,.sign-cards,.jumps{font:700 clamp(.82rem,2vw,1.14rem) ui-monospace,monospace}.step-visual b,.step-visual i,.arrows{color:#ff737b}.mini-rail,.sign-cards,.jumps{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22rem}.mini-rail span,.mini-rail b,.sign-cards span,.jumps b{background:#252525;border:1px solid #454545;border-radius:.3rem;padding:.18rem .28rem}.sign-cards b{display:block;text-align:center}.jumps b+b:before{content:'› ';color:#f7f5f0}.worked-examples{padding:0;list-style:none;display:grid;gap:.4rem}.theory .worked-examples li{margin:0;padding:.55rem .75rem;background:#141414;border-inline-start:3px solid #ff737b;border-radius:.35rem}
 .game-board{padding:0;background:#191919;overflow:hidden;border-top:4px solid #c92332;box-shadow:0 16px 40px #0006}.game-board .stage-top{padding:1rem 1.2rem .4rem;background:#222020}.game-board #score{color:#ffda85;font-weight:750}.game-board progress{margin:0;height:.48rem;border:0;border-radius:0}.game-board #round,.game-board #finish{padding:clamp(.75rem,3vw,1.6rem)}.mission-head{display:flex;gap:.65rem 1.2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:.75rem}.mission-head h2,.mission-head .goal{margin:0}.mission-head h2{font-size:clamp(1.15rem,3vw,1.6rem)}.mission-head .goal{font:700 clamp(.95rem,2.5vw,1.25rem) ui-monospace,monospace;background:#292323;border:1px solid #58363a;padding:.45rem .7rem;border-radius:.55rem;overflow-wrap:anywhere}.console{padding:.65rem;background:#111;border:1px solid #454545;border-radius:.85rem}.console .rail-scroll{padding:.5rem .65rem 1rem}.rail{--cell-size:clamp(1.35rem,6vw,3.25rem);grid-template-columns:repeat(var(--count),var(--cell-size));gap:0;color:#f7f5f0;font-size:clamp(1.15rem,4vw,2rem);padding:.15rem 0}.rail .cell{background:#252525;border:1px solid #454545;border-radius:.45rem;margin-inline:.09rem;padding:.25rem 0}.rail .cell.pad{background:#191919}.rail .marker{z-index:1;top:auto;bottom:-.47rem;transform:translateX(calc(var(--pos) * var(--cell-size) - 50%));background:#c92332;color:white;border-radius:.35rem;padding:.12rem .25rem;line-height:.8;box-shadow:0 0 0 2px #111}.rail-info{display:flex;justify-content:center;flex-wrap:wrap;gap:.35rem 1rem;margin-bottom:.65rem}.rail-info p{margin:0;font-size:.86rem}.jump-counter{color:#ffda85;font-weight:700}.console .game-actions{justify-content:center}.console #left,.console #right{background:#292323;border-color:#744149}.console #reset{background:transparent}.power-panel{margin:.7rem 0;padding:.65rem .8rem;background:#222;border:1px solid #454545;border-radius:.65rem}.power-panel p{margin:0 0 .4rem}.game-board #hint{margin-top:.55rem}.game-footer{margin-top:.55rem;display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;justify-content:space-between}.game-footer p{margin:0}.game-footer .game-actions{margin-inline-start:auto}
 @media(max-width:620px){.theory .steps{grid-template-columns:1fr}.course-menu{display:none}.game .game-board #round{padding:.65rem}.console #reset{font-size:.8rem;padding-inline:.5rem}}
+
+.size-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.size-photos figure{min-width:0;margin:0;border:1px solid #454545;background:#141414;border-radius:.75rem;overflow:hidden}
+.size-photos img{display:block;width:100%;height:clamp(9rem,23vw,15rem);object-fit:contain;background:#0d0d0d}
+.size-photos figcaption{display:grid;gap:.3rem;padding:.65rem .8rem}.size-photos figcaption span{color:#ffb2b7;font-size:1rem;font-weight:700}.size-photos small{color:#c5c3be}
+.theory .sign-guide{display:grid;gap:.4rem;list-style:none;padding:0;margin:0}.theory .sign-guide li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.4rem .6rem;background:#151515}.sign-guide li span,.direction-guide{display:grid;gap:.2rem}.sign-guide strong{font:700 1.1rem ui-monospace,monospace}.sign-guide b{color:#ffb2b7;white-space:nowrap}.sign-guide small{color:#dedad2}.direction-guide{padding:.55rem .65rem;border-left:3px solid #ff737b;background:#151515;border-radius:.35rem}.direction-guide strong{font-size:.9rem}
+.guided{padding:.8rem;border:1px solid #704049;background:#171616;border-radius:.7rem;margin-bottom:1rem}.guided h3{font-size:1.1rem}.guided p{margin:.35rem 0 .6rem}.guided output{display:block;margin:.65rem 0;padding:.65rem;background:#292323;border-radius:.35rem;font:700 clamp(.9rem,2.8vw,1.18rem) ui-monospace,monospace;overflow-wrap:anywhere}.guided [aria-pressed=true]{border-color:#ff737b;color:#ffb2b7}
+@media(max-width:520px){.size-photos{grid-template-columns:1fr}}
 </style>
 <script src="../../../assets/sidebar.js?v=20261129-coma" defer></script></head>
 <body>
@@ -42,9 +50,11 @@ header{background:#080808;z-index:20}header .brand img,.sc-sidebar-brand img{mas
 <h1 id="gameTitle">Mou la coma!</h1>
 <div class="game-links"><a class="button secondary" id="jumpTheory" href="#teoria">Aprèn els sis passos</a><a class="button" id="jumpGame" href="#joc">Ves al joc</a></div>
 <section class="stage theory" id="teoria" aria-labelledby="theoryTitle">
-<h2 id="theoryTitle"></h2><p id="theoryIntro"></p><p class="formula-line">a × 10<sup>n</sup></p><p id="formulaText"></p>
-<h3 id="stepsTitle"></h3><ol class="steps"><li><div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h4 id="stepName1"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math"><i>□</i> × <b>10</b><sup>□</sup></span></div><p id="step1"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h4 id="stepName2"></h4></div><div class="step-visual" aria-hidden="true"><span class="sign-cards"><span>0 &lt; N &lt; 1 <b>−</b></span><span>1 ≤ N &lt; 10 <b>0</b></span><span>N ≥ 10 <b>+</b></span></span></div><p id="step2"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h4 id="stepName3"></h4></div><div class="step-visual" aria-hidden="true"><span class="mini-rail"><b>5</b><i data-decimal></i><span>2</span><span>0</span><span>0</span><span>0</span></span><span class="arrows">⟵ ⟵ ⟵ ⟵</span></div><p id="step3"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">4</span><h4 id="stepName4"></h4></div><div class="step-visual" aria-hidden="true"><span class="jumps"><b>1</b><b>2</b><b>3</b><b>4</b></span><span class="chip-math">⟶ <b>+4</b></span></div><p id="step4"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">5</span><h4 id="stepName5"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal></span>2 × 10<sup><b>4</b></sup></span></div><p id="step5"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">6</span><h4 id="stepName6"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal></span>2 × 10 000</span><span class="chip-math">⟶ 52 000 <b>✓</b></span></div><p id="step6"></p></li></ol>
-<h3 id="examplesTitle"></h3><ul class="worked-examples"><li id="exampleLarge"></li><li id="exampleSmall"></li><li id="exampleZero"></li></ul>
+<h2 id="theoryTitle"></h2><p id="theoryIntro"></p><div class="size-photos">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/The_Blue_Marble%2C_AS17-148-22727.jpg/500px-The_Blue_Marble%2C_AS17-148-22727.jpg" width="500" height="500" alt="" loading="lazy"><figcaption><strong id="earthTitle"></strong><span id="earthValue"></span><small><a href="https://science.nasa.gov/resource/the-blue-marble/">NASA · Apollo 17</a></small></figcaption></figure>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Hair_Strand_-_PMG.jpg/500px-Hair_Strand_-_PMG.jpg" width="500" height="375" alt="" loading="lazy"><figcaption><strong id="hairTitle"></strong><span id="hairValue"></span><small><a href="https://commons.wikimedia.org/wiki/File:Hair_Strand_-_PMG.jpg">ConformationXII · CC BY-SA 4.0</a></small></figcaption></figure></div><p class="formula-line">a × 10<sup>n</sup></p><p id="formulaText"></p>
+<h3 id="stepsTitle"></h3><ol class="steps"><li><div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h4 id="stepName1"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math"><i>□</i> × <b>10</b><sup>□</sup></span></div><p id="step1"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h4 id="stepName2"></h4></div><p id="step2"></p><ul class="sign-guide"><li><span><strong>52000</strong><small id="signLarge"></small></span><b id="signPlus"></b></li><li><span><strong>0<span data-decimal></span>004</strong><small id="signSmall"></small></span><b id="signMinus"></b></li><li><span><strong>5</strong><small id="signMiddle"></small></span><b id="signZero"></b></li></ul></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h4 id="stepName3"></h4></div><div class="step-visual" aria-hidden="true"><span class="mini-rail"><b>5</b><i data-decimal></i><span>2</span><span>0</span><span>0</span><span>0</span></span><span class="arrows">⟵ ⟵ ⟵ ⟵</span></div><p id="step3"></p><div class="direction-guide"><p id="moveIntro"></p><strong id="moveLeft"></strong><strong id="moveRight"></strong><strong id="moveNone"></strong></div></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">4</span><h4 id="stepName4"></h4></div><div class="step-visual" aria-hidden="true"><span class="jumps"><b>1</b><b>2</b><b>3</b><b>4</b></span><span class="chip-math">⟶ <b>+4</b></span></div><p id="step4"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">5</span><h4 id="stepName5"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal></span>2 × 10<sup><b>4</b></sup></span></div><p id="step5"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">6</span><h4 id="stepName6"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal></span>2 × 10 000</span><span class="chip-math">⟶ 52 000 <b>✓</b></span></div><p id="step6"></p></li></ol>
+<section class="guided" aria-labelledby="demoTitle"><h3 id="demoTitle"></h3><p id="demoIntro"></p><div class="game-actions"><button type="button" class="button secondary" id="demoBig">52 000</button><button type="button" class="button secondary" id="demoSmall"></button></div><output id="demoNumber" aria-live="polite"></output><div class="game-actions"><button type="button" class="button secondary" id="demoBack"></button><button type="button" class="button" id="demoNext"></button></div></section><h3 id="examplesTitle"></h3><ul class="worked-examples"><li id="exampleLarge"></li><li id="exampleSmall"></li><li id="exampleZero"></li></ul>
 </section><p id="intro"></p>
 <div class="game-level" id="joc"><label id="levelLabel" for="gameLevel"></label><select id="gameLevel"></select></div>
 <section class="stage game-board" aria-labelledby="counter">
@@ -76,13 +86,38 @@ const visualLabels = [
 ];
 const jumpLabel=['Salts des de l’inici','Saltos desde el inicio','Jumps from the start'];
 const copy = {
+ theoryIntro:["La notació científica escriu el mateix nombre amb una multiplicació per una potència de deu. Ens ajuda a llegir i comparar mesures amb moltes xifres.","La notación científica escribe el mismo número como una multiplicación por una potencia de diez. Nos ayuda a leer y comparar medidas con muchas cifras.","Scientific notation writes the same number as a multiplication by a power of ten. It helps us read and compare measurements with many digits."],
+ formulaText:["El coeficient és el nombre que posem davant del ×. Val 1 o més, però menys de 10. L’exponent és el nombre petit que escrivim a sobre del 10.","El coeficiente es el número que ponemos delante del ×. Vale 1 o más, pero menos de 10. El exponente es el número pequeño que escribimos encima del 10.","The coefficient is the number before ×. It is at least 1 but less than 10. The exponent is the small number above the 10."],
+ earthTitle:["Diàmetre de la Terra","Diámetro de la Tierra","Earth’s diameter"],
+ earthValue:["≈ 12 700 000 m = 1,27 × 10⁷ m","≈ 12 700 000 m = 1,27 × 10⁷ m","≈ 12,700,000 m = 1.27 × 10⁷ m"],
+ hairTitle:["Gruix d’un cabell al microscopi","Grosor de un pelo al microscopio","Width of a hair under a microscope"],
+ hairValue:["Exemple: 0,00007 m = 7 × 10⁻⁵ m","Ejemplo: 0,00007 m = 7 × 10⁻⁵ m","Example: 0.00007 m = 7 × 10⁻⁵ m"],
+ step2:["Mira el nombre que tens abans de moure la coma. Compara’l amb els tres exemples.","Mira el número antes de mover la coma. Compáralo con los tres ejemplos.","Look at your number before moving the point. Compare it with these three examples."],
+ signLarge:["10 o més","10 o más","10 or more"],
+ signSmall:["Entre 0 i 1, sense incloure’ls","Entre 0 y 1, sin incluirlos","Between 0 and 1, excluding both"],
+ signMiddle:["D’1 fins a menys de 10","De 1 hasta menos de 10","From 1 up to, but below, 10"],
+ signPlus:["+ Positiu","+ Positivo","+ Positive"],
+ signMinus:["− Negatiu","− Negativo","− Negative"],
+ signZero:["0 Zero","0 Cero","0 Zero"],
+ step3:["Busca la primera xifra diferent de zero i posa la coma just després. Si no hi ha coma escrita, imagina-la al final.","Busca la primera cifra distinta de cero y coloca la coma justo después. Si no hay coma escrita, imagínala al final.","Find the first non-zero digit and put the point just after it. If there is no point, imagine it at the end."],
+ moveIntro:["Quan passes a notació científica:","Cuando pasas a notación científica:","When you convert to scientific notation:"],
+ moveLeft:["← Cap a l’esquerra: exponent positiu (+)","← Hacia la izquierda: exponente positivo (+)","← Left: positive exponent (+)"],
+ moveRight:["→ Cap a la dreta: exponent negatiu (−)","→ Hacia la derecha: exponente negativo (−)","→ Right: negative exponent (−)"],
+ moveNone:["• Sense salts: exponent zero","• Sin saltos: exponente cero","• No jumps: zero exponent"],
+ demoTitle:["Prova guiada abans del joc","Prueba guiada antes del juego","Guided practice before the game"],
+ demoIntro:["Tria un nombre i segueix els salts d’un en un. Fixa’t en la primera xifra diferent de zero.","Elige un número y sigue los saltos uno a uno. Fíjate en la primera cifra distinta de cero.","Choose a number and follow the jumps one at a time. Look for the first non-zero digit."],
+ demoBack:["← Pas anterior","← Paso anterior","← Previous step"],
+ demoNext:["Fes un salt","Da un salto","Make one jump"],
+ demoCount:["Salts","Saltos","Jumps"],
+ demoAnswer:["Resultat","Resultado","Result"],
+
  theoryTitle:["Què és la notació científica?","¿Qué es la notación científica?","What is scientific notation?"],
- theoryIntro:["És una manera d’escriure nombres com a producte d’un coeficient i una potència de deu. Ens permet llegir, comparar i fer càlculs amb nombres molt grans o molt petits, com la velocitat de la llum o el gruix d’un cabell.","Es una forma de escribir números como producto de un coeficiente y una potencia de diez. Nos permite leer, comparar y calcular con números muy grandes o muy pequeños, como la velocidad de la luz o el grosor de un pelo.","It writes a number as a coefficient multiplied by a power of ten. It helps us read, compare and calculate with very large or very small numbers, such as the speed of light or the width of a hair."],
- formulaText:["Per als nombres positius, el coeficient a és com a mínim 1 i menor que 10. L’exponent n és un nombre enter.","Para los números positivos, el coeficiente a es como mínimo 1 y menor que 10. El exponente n es un número entero.","For positive numbers, the coefficient a is at least 1 and less than 10. The exponent n is an integer."],
+
+
  stepsTitle:["Com ho fem? Sis passos","¿Cómo se hace? Seis pasos","How do you do it? Six steps"],
  step1:["Posem el 10. Preparem l’expressió ___ × 10ⁿ.","Ponemos el 10. Preparamos la expresión ___ × 10ⁿ.","Write the 10. Set up ___ × 10ⁿ."],
- step2:["Mirem la mida del nombre. Si és 10 o més, l’exponent és positiu. Si és més gran que 0 i més petit que 1, és negatiu. Si és entre 1 (inclòs) i 10, és zero.","Miramos el tamaño del número. Si es 10 o más, el exponente es positivo. Si es mayor que 0 y menor que 1, es negativo. Si está entre 1 (incluido) y 10, es cero.","Look at the size. If the number is 10 or more, the exponent is positive. If it is greater than 0 and less than 1, the exponent is negative. From 1 up to but below 10, it is zero."],
- step3:["Movem la coma just després de la primera xifra diferent de zero. Si el nombre és enter, partim de la coma que hi ha implícita al final.","Movemos la coma justo después de la primera cifra distinta de cero. Si el número es entero, partimos de la coma implícita al final.","Move the point just after the first non-zero digit. For a whole number, start from the point at the end."],
+
+
  step4:["Comptem els salts. Cada posició és un salt. Escrivim el nombre de salts a l’exponent amb el signe del pas 2.","Contamos los saltos. Cada posición es un salto. Escribimos el número de saltos en el exponente con el signo del paso 2.","Count the jumps. Each place is one jump. Write the number of jumps in the exponent with the sign from step 2."],
  step5:["Anotem el nombre. Escrivim el coeficient davant del × 10 i hi posem l’exponent.","Anotamos el número. Escribimos el coeficiente delante de × 10 y ponemos el exponente.","Write the result. Put the coefficient before × 10 and write the exponent."],
  step6:["Revisem. Hi ha una sola xifra diferent de zero abans de la coma? Si desfem els salts, recuperem el valor inicial?","Revisamos. ¿Hay una sola cifra distinta de cero antes de la coma? Si deshacemos los saltos, ¿recuperamos el valor inicial?","Check. Is there one non-zero digit before the point? Do you get the original value when you reverse the jumps?"],
@@ -216,7 +251,32 @@ function feedback(key) {
  element.className='feedback '+(key==='win'?'good':key?'bad':'');
  element.dataset.key=key;
 }
+const demos = [
+ {digits:'52000',start:5,target:1,power:4,coefficient:'5.2'},
+ {digits:'0004',start:1,target:4,power:-3,coefficient:'4'}
+];
+let demoCase=0,demoStep=0;
+function renderDemo() {
+ const demo=demos[demoCase], done=demoStep===Math.abs(demo.power);
+ const position=demo.start+Math.sign(demo.target-demo.start)*demoStep;
+ const raw=demo.digits.slice(0,position)+separator()+demo.digits.slice(position);
+ $('demoNumber').textContent=done
+  ? tr('demoAnswer')+' · '+demo.coefficient.replace('.',separator())+' × 10'+powerText(demo.power)
+  : raw+' · '+tr('demoCount')+' '+demoStep+' / '+Math.abs(demo.power);
+ $('demoSmall').textContent='0'+separator()+'004';
+ $('demoBig').setAttribute('aria-pressed',String(demoCase===0));
+ $('demoSmall').setAttribute('aria-pressed',String(demoCase===1));
+ $('demoBack').disabled=demoStep===0;
+ $('demoNext').disabled=done;
+}
+for(const [i,id] of ['demoBig','demoSmall'].entries()) $(id).addEventListener('click',()=>{
+ demoCase=i;demoStep=0;renderDemo();
+});
+$('demoBack').addEventListener('click',()=>{if(demoStep>0)demoStep--;renderDemo();if($('demoBack').disabled)$('demoNext').focus();});
+$('demoNext').addEventListener('click',()=>{if(demoStep<Math.abs(demos[demoCase].power))demoStep++;renderDemo();if($('demoNext').disabled)$('demoBack').focus();});
 function renderText() {
+ for(const id of ["theoryIntro","formulaText","earthTitle","earthValue","hairTitle","hairValue","step2","signLarge","signSmall","signMiddle","signPlus","signMinus","signZero","step3","moveIntro","moveLeft","moveRight","moveNone","demoTitle","demoIntro","demoBack","demoNext","demoCount","demoAnswer"]) $(id).textContent=tr(id);
+ renderDemo();
  visualLabels.forEach((labels,i)=>{$('stepName'+(i+1)).textContent=labels[lang];});
  for(const mark of document.querySelectorAll('[data-decimal]')) mark.textContent=separator();
  for(const id of ["theoryTitle","theoryIntro","formulaText","stepsTitle","step1","step2","step3","step4","step5","step6","examplesTitle","exampleLarge","exampleSmall","exampleZero","jumpTheory","jumpGame","courseHome"]) $(id).textContent=tr(id);
