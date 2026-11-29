@@ -43,7 +43,9 @@ header{background:#080808;z-index:20}header .brand img,.sc-sidebar-brand img{mas
 .guided{padding:.8rem;border:1px solid #704049;background:#171616;border-radius:.7rem;margin-bottom:1rem}.guided h3{font-size:1.1rem}.guided p{margin:.35rem 0 .6rem}.guided output{display:block;margin:.65rem 0;padding:.65rem;background:#292323;border-radius:.35rem;font:700 clamp(.9rem,2.8vw,1.18rem) ui-monospace,monospace;overflow-wrap:anywhere}.guided [aria-pressed=true]{border-color:#ff737b;color:#ffb2b7}
 @media(max-width:520px){.size-photos{grid-template-columns:1fr}}
 .setup-formula{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.5}.sign-guide li strong{white-space:nowrap}.sign-guide li strong [data-decimal]{display:inline}.jump-sequence{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap;font:700 .95rem ui-monospace,monospace}.jump-sequence span{white-space:nowrap}.worked-examples+.guided{margin-top:1rem}
-#descobrim,#pas-a-pas{scroll-margin-top:2rem}#pas-a-pas{margin-top:1.6rem;padding-top:1.15rem;border-top:1px solid #454545}.discovery-questions{display:grid;gap:.45rem}.game .discovery-question,.game .discovery-reveal{margin:0;border:1px solid #454545;background:#202020;border-radius:.65rem}.game .discovery-question summary,.game .discovery-reveal summary{min-height:44px;padding:.65rem .75rem;cursor:pointer;color:#f7f5f0}.discovery-question summary b{display:inline-block;background:#c92332;color:white;border-radius:.35rem;text-align:center;min-width:1.5rem;margin-inline-end:.5rem}.game .discovery-question p,.game .discovery-reveal p{margin:.25rem .8rem .75rem}.game .discovery-reveal{margin-top:.75rem;border-inline-start:3px solid #ff737b}.game .discovery-reveal summary{color:#ffb2b7;font-weight:700}</style>
+#descobrim,#pas-a-pas{scroll-margin-top:2rem}#pas-a-pas{margin-top:1.6rem;padding-top:1.15rem;border-top:1px solid #454545}.discovery-questions{display:grid;gap:.45rem}.game .discovery-question,.game .discovery-reveal{margin:0;border:1px solid #454545;background:#202020;border-radius:.65rem}.game .discovery-question summary,.game .discovery-reveal summary{min-height:44px;padding:.65rem .75rem;cursor:pointer;color:#f7f5f0}.discovery-question summary b{display:inline-block;background:#c92332;color:white;border-radius:.35rem;text-align:center;min-width:1.5rem;margin-inline-end:.5rem}.game .discovery-question p,.game .discovery-reveal p{margin:.25rem .8rem .75rem}.game .discovery-reveal{margin-top:.75rem;border-inline-start:3px solid #ff737b}.game .discovery-reveal summary{color:#ffb2b7;font-weight:700}
+.skull-panel{display:flex;align-items:center;gap:clamp(.6rem,3vw,1.25rem);padding:.65rem 1rem;background:#222020;border-bottom:1px solid #454545}.skull-panel svg{width:clamp(64px,15vw,108px);flex:none}.skull-panel svg g{fill:#f7f5f0;opacity:0}.skull-panel svg g[data-revealed=true]{opacity:1}.skull-panel .skull-hole{fill:#352126;stroke:#ff737b;stroke-width:2}.skull-panel .skull-teeth{fill:none;stroke:#352126;stroke-width:3;stroke-linecap:round}.skull-panel p{margin:.1rem 0;font-size:.9rem}.skull-panel #skullStatus{font-weight:800;color:#ffb2b7}
+</style>
 <script src="../../../assets/sidebar.js?v=20261129-coma" defer></script></head>
 <body>
 <a class="skip" href="#top">Skip to content</a><header><div class="nav"><a class="brand" href="../../../index.html"><img src="../../../assets/scienceduca-banner.png" width="1254" height="480" alt="Scienceduca"></a><details class="course-menu"><summary class="back">2n d’ESO</summary><nav aria-label="2n d’ESO"><a id="courseHome" href="../index.html">Tots els materials de 2n d’ESO</a><a id="courseGame" href="./index.html" aria-current="page">Mou la coma!</a></nav></details><div class="language" id="language" role="group" aria-label="Language"><button type="button" data-lang="ca" lang="ca" aria-label="Català">CAT</button><button type="button" data-lang="es" lang="es" aria-label="Español">ESP</button><button type="button" data-lang="en" lang="en" aria-label="English">ENG</button></div></div></header>
@@ -53,15 +55,15 @@ header{background:#080808;z-index:20}header .brand img,.sc-sidebar-brand img{mas
 <section class="stage theory" id="teoria" aria-labelledby="theoryTitle">
 <section id="descobrim" aria-labelledby="discoverTitle"><h2 id="discoverTitle"></h2><p id="discoverIntro"></p><div class="size-photos">
 <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/The_Blue_Marble%2C_AS17-148-22727.jpg/500px-The_Blue_Marble%2C_AS17-148-22727.jpg" width="500" height="500" alt="" loading="lazy"><figcaption><strong id="earthTitle"></strong><span id="earthValue"></span><small><a href="https://science.nasa.gov/resource/the-blue-marble/">NASA · Apollo 17</a></small></figcaption></figure>
-<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Hair_Strand_-_PMG.jpg/500px-Hair_Strand_-_PMG.jpg" width="500" height="375" alt="" loading="lazy"><figcaption><strong id="hairTitle"></strong><span id="hairValue"></span><small><a href="https://commons.wikimedia.org/wiki/File:Hair_Strand_-_PMG.jpg">ConformationXII · CC BY-SA 4.0</a></small></figcaption></figure></div><div class="discovery-questions"><details class="discovery-question"><summary><b aria-hidden="true">1</b><span id="qObserve"></span></summary><p id="hObserve"></p></details><details class="discovery-question"><summary><b aria-hidden="true">2</b><span id="qPredict"></span></summary><p id="hPredict"></p></details><details class="discovery-question"><summary><b aria-hidden="true">3</b><span id="qExplain"></span></summary><p id="hExplain"></p></details></div><details class="discovery-reveal"><summary id="revealPattern"></summary><p id="revealEarth"></p><p id="revealHair"></p><p id="stemDiscovery"></p></details></section><div id="pas-a-pas"><h2 id="theoryTitle"></h2><p id="theoryIntro"></p><p class="formula-line">a × 10<sup>n</sup></p><p id="formulaText"></p>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Table_Salt_Crystals.jpg" width="230" height="210" alt="" loading="lazy"><figcaption><strong id="hairTitle"></strong><span id="hairValue"></span><small><a href="https://commons.wikimedia.org/wiki/File:Table_Salt_Crystals.jpg">Nolabob · CC BY-SA 3.0</a></small></figcaption></figure></div><div class="discovery-questions"><details class="discovery-question"><summary><b aria-hidden="true">1</b><span id="qObserve"></span></summary><p id="hObserve"></p></details><details class="discovery-question"><summary><b aria-hidden="true">2</b><span id="qPredict"></span></summary><p id="hPredict"></p></details><details class="discovery-question"><summary><b aria-hidden="true">3</b><span id="qExplain"></span></summary><p id="hExplain"></p></details></div><details class="discovery-reveal"><summary id="revealPattern"></summary><p id="revealEarth"></p><p id="revealHair"></p><p id="stemDiscovery"></p></details></section><div id="pas-a-pas"><h2 id="theoryTitle"></h2><p id="theoryIntro"></p><p class="formula-line">a × 10<sup>n</sup></p><p id="formulaText"></p>
 <h3 id="stepsTitle"></h3><ol class="steps"><li><div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h4 id="stepName1"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math setup-formula"><i>□</i> × <b>10</b><sup>□</sup></span></div><p id="step1"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h4 id="stepName2"></h4></div><p id="step2"></p><ul class="sign-guide"><li><span><strong>52000</strong><small id="signLarge"></small></span><b id="signPlus"></b></li><li><span><strong>0<span data-decimal>,</span>004</strong><small id="signSmall"></small></span><b id="signMinus"></b></li><li><span><strong>5</strong><small id="signMiddle"></small></span><b id="signZero"></b></li></ul></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h4 id="stepName3"></h4></div><div class="step-visual" aria-hidden="true"><span class="mini-rail"><b>5</b><i data-decimal>,</i><span>2</span><span>0</span><span>0</span><span>0</span></span><span class="arrows">⟵ ⟵ ⟵ ⟵</span></div><p id="step3"></p><div class="direction-guide"><p id="moveIntro"></p><strong id="moveLeft"></strong><strong id="moveRight"></strong><strong id="moveNone"></strong></div></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">4</span><h4 id="stepName4"></h4></div><div class="step-visual" aria-hidden="true"><span class="jump-sequence"><span>52000<span data-decimal>,</span></span><b>→</b><span>5200<span data-decimal>,</span>0</span><b>→</b><span>520<span data-decimal>,</span>00</span><b>→</b><span>52<span data-decimal>,</span>000</span><b>→</b><span>5<span data-decimal>,</span>2000</span></span></div><p id="step4"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">5</span><h4 id="stepName5"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal>,</span>2 × 10<sup><b>4</b></sup></span></div><p id="step5"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">6</span><h4 id="stepName6"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal>,</span>2 × 10 000</span><span class="chip-math">⟶ 52 000 <b>✓</b></span></div><p id="step6"></p></li></ol>
 <h3 id="examplesTitle"></h3><ul class="worked-examples"><li id="exampleLarge"></li><li id="exampleSmall"></li><li id="exampleZero"></li></ul><section class="guided" aria-labelledby="demoTitle"><h3 id="demoTitle"></h3><p id="demoIntro"></p><div class="game-actions"><button type="button" class="button secondary" id="demoBig">52 000</button><button type="button" class="button secondary" id="demoSmall"></button></div><output id="demoNumber" aria-live="polite"></output><div class="game-actions"><button type="button" class="button secondary" id="demoBack"></button><button type="button" class="button" id="demoNext"></button></div></section></div>
 </section><p id="intro"></p>
-<div class="game-level" id="joc"><label id="levelLabel" for="gameLevel"></label><select id="gameLevel"></select></div>
-<section class="stage game-board" aria-labelledby="counter">
+<div class="game-level" id="joc"><label id="levelLabel" for="gameLevel"></label><select id="gameLevel"><option value="" id="chooseLevel"></option></select><button class="button" id="startGame" type="button" disabled></button></div>
+<section class="stage game-board" id="gameBoard" aria-labelledby="counter" hidden>
 <div class="stage-top"><strong id="counter"></strong><span id="score"></span></div>
 <progress id="progress" aria-labelledby="counter"></progress>
-<div id="round">
+<div class="skull-panel" aria-labelledby="skullTitle"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="1" y="1" width="118" height="108" rx="16" fill="#151515" stroke="#454545"/><g id="skullPart0" data-revealed="false"><path d="M21 54C13 39 17 21 31 12C47 2 73 2 89 12C103 21 107 39 99 54L88 64H32Z"/></g><g id="skullPart1" data-revealed="false"><path d="M23 48L19 68Q23 83 40 84L47 68L35 54Z"/></g><g id="skullPart2" data-revealed="false"><path d="M97 48L101 68Q97 83 80 84L73 68L85 54Z"/></g><g id="skullPart3" data-revealed="false"><ellipse cx="43" cy="52" rx="12" ry="10" class="skull-hole"/><ellipse cx="77" cy="52" rx="12" ry="10" class="skull-hole"/><path d="M60 62L54 73H66Z" class="skull-hole"/></g><g id="skullPart4" data-revealed="false"><path d="M41 76H79L76 98Q60 108 44 98Z"/></g><g id="skullPart5" data-revealed="false"><path d="M49 83V96M60 83V100M71 83V96M42 90H78" class="skull-teeth"/></g></svg><div><strong id="skullTitle"></strong><p id="skullHint"></p><p id="skullStatus" aria-live="polite"></p></div></div><div id="round">
 <div class="mission-head"><h2 id="mission"></h2><p class="goal" id="goal"></p></div><div class="console">
 <div class="rail-scroll"><div class="rail" id="rail" aria-hidden="true"><span class="marker" id="marker"></span></div></div>
 <div class="rail-info"><p class="readout" id="readout" aria-live="polite"></p><p class="jump-counter" id="jumpCounter"></p></div>
@@ -87,26 +89,34 @@ const visualLabels = [
 ];
 const jumpLabel=['Salts des de l’inici','Saltos desde el inicio','Jumps from the start'];
 const copy = {
- discoverTitle:["Què tenen en comú aquestes dues mesures?","¿Qué tienen en común estas dos medidas?","What do these two measurements have in common?"],
- discoverIntro:["Mireu les imatges i les mesures. Penseu individualment, parleu-ne en parella i compartiu la vostra explicació.","Mirad las imágenes y las medidas. Pensad individualmente, habladlo en pareja y compartid vuestra explicación.","Look at the pictures and measurements. Think on your own, discuss in pairs and share your explanation."],
- qObserve:["Quina mesura és més gran que 1 m? Quina és més petita? Què us fa pensar això?","¿Qué medida es mayor que 1 m? ¿Cuál es menor? ¿Qué os hace pensar eso?","Which measurement is greater than 1 m? Which is smaller? What makes you think that?"],
- hObserve:["Busqueu la coma. En el diàmetre de la Terra, imagineu-la al final del nombre. En el gruix del cabell, quina xifra hi ha abans de la coma?","Buscad la coma. En el diámetro de la Tierra, imaginadla al final del número. En el grosor del pelo, ¿qué cifra hay antes de la coma?","Find the decimal point. For Earth’s diameter, imagine it at the end. For the hair’s width, which digit comes before the point?"],
- qPredict:["Si volem deixar una sola xifra diferent de zero abans de la coma, cap on la mouríeu en cada mesura? Quants salts faríeu?","Si queremos dejar una sola cifra distinta de cero antes de la coma, ¿hacia dónde la moveríais en cada medida? ¿Cuántos saltos haríais?","If you want one non-zero digit before the point, which way would you move it for each measurement? How many jumps would you make?"],
- hPredict:["Marqueu la primera xifra diferent de zero. Dibuixeu la coma just després i compteu les posicions des de la coma inicial.","Marcad la primera cifra distinta de cero. Dibujad la coma justo después y contad las posiciones desde la coma inicial.","Mark the first non-zero digit. Draw the point just after it and count the places from where it started."],
- qExplain:["La Terra queda representada per 1,27 i el cabell per 7. Si 7 és més gran que 1,27, per què el cabell continua sent molt més petit?","La Tierra queda representada por 1,27 y el pelo por 7. Si 7 es mayor que 1,27, ¿por qué el pelo sigue siendo mucho más pequeño?","Earth is represented by 1.27 and the hair by 7. If 7 is greater than 1.27, why is the hair still much smaller?"],
- hExplain:["Penseu com tornaríeu a la mesura inicial. En cada cas cal multiplicar per deu o dividir per deu? Quantes vegades?","Pensad cómo volveríais a la medida inicial. ¿Hay que multiplicar por diez o dividir entre diez en cada caso? ¿Cuántas veces?","Think about how to get back to the original measurement. Do you multiply or divide by ten? How many times?"],
- revealPattern:["Compareu les dues expressions","Comparad las dos expresiones","Compare the two expressions"],
+ skullHint:["Cada errada en comprovar la resposta en revela una part. A les sis errades s’acaba la partida.","Cada error al comprobar la respuesta revela una parte. A los seis errores termina la partida.","Each wrong answer reveals one part. The game ends after six mistakes."],
+ skullSolution:["La solució d’aquest repte era","La solución de este reto era","The answer to this challenge was"],
+ skullLost:["La calavera s’ha completat","La calavera se ha completado","The skull is complete"],
+ missingPower:["Tria una potència de deu abans de comprovar.","Elige una potencia de diez antes de comprobar.","Choose a power of ten before checking."],
+ skullErrors:["Errades","Errores","Mistakes"],
+ skullTitle:["Calavera","Calavera","Skull"],
+ startGame:["Comença la partida","Empieza la partida","Start game"],
+ chooseLevel:["Tria un nivell","Elige un nivel","Choose a level"],
+ discoverTitle:["De la Terra a un gra de sal","De la Tierra a un grano de sal","From Earth to a grain of salt"],
+ discoverIntro:["Imagina que tens una cinta d’1 metre. Mirarem dues mides i descobrirem com escriure-les amb menys zeros.","Imagina que tienes una cinta de 1 metro. Miraremos dos tamaños y descubriremos cómo escribirlos con menos ceros.","Imagine you have a 1-metre tape. We will look at two sizes and find a way to write them with fewer zeros."],
+ qObserve:["Què és més llarg que la cinta d’1 metre? Què és més petit?","¿Qué es más largo que la cinta de 1 metro? ¿Qué es más pequeño?","Which is longer than the 1-metre tape? Which is smaller?"],
+ hObserve:["Imagina la cinta estesa a terra. Un gra de sal hi cap de sobres. Ara imagina la mateixa cinta al costat de la Terra.","Imagina la cinta extendida en el suelo. Un grano de sal cabe de sobra. Ahora imagina esa misma cinta junto a la Tierra.","Imagine the tape stretched out on the floor. A grain of salt easily fits on it. Now imagine the same tape next to Earth."],
+ qPredict:["Si ajuntes 10 grups de 3 peces, quantes peces tens? I si en fas 100 grups?","Si juntas 10 grupos de 3 piezas, ¿cuántas piezas tienes? ¿Y si haces 100 grupos?","If you make 10 groups of 3 blocks, how many blocks do you have? What if you make 100 groups?"],
+ hPredict:["3 × 10 = 30 i 3 × 100 = 300. El 3 es manté. El que canvia és el nombre de grups de peces.","3 × 10 = 30 y 3 × 100 = 300. El 3 se mantiene. Lo que cambia es el número de grupos de piezas.","3 × 10 = 30 and 3 × 100 = 300. The 3 stays the same. The number of groups changes."],
+ qExplain:["Imagina una rajola de xocolata amb 10 parts iguals. Quina quantitat és més petita: una part o la rajola sencera? Què passa si aquella part la tornes a dividir en 10?","Imagina una tableta de chocolate con 10 partes iguales. ¿Qué cantidad es menor: una parte o la tableta entera? ¿Qué pasa si vuelves a dividir esa parte en 10?","Imagine a chocolate bar with 10 equal parts. Which is smaller: one part or the whole bar? What happens if you divide that part into 10 again?"],
+ hExplain:["Cada cop que divideixes per 10, cada tros és més petit. D’una rajola en pots obtenir 10 dècimes. Si divideixes cada dècima en 10, obtens 100 centèsimes.","Cada vez que divides entre 10, cada trozo es más pequeño. De una tableta puedes obtener 10 décimas. Si divides cada décima en 10, obtienes 100 centésimas.","Every time you divide by 10, each piece gets smaller. One bar gives you 10 tenths. Divide each tenth into 10 and you get 100 hundredths."],
+ revealPattern:["Descobriu com s’escriuen les dues mides","Descubrid cómo se escriben los dos tamaños","Discover how to write both sizes"],
  revealEarth:["12 700 000 m = 1,27 × 10⁷ m · 7 salts a l’esquerra","12 700 000 m = 1,27 × 10⁷ m · 7 saltos a la izquierda","12,700,000 m = 1.27 × 10⁷ m · 7 jumps left"],
- revealHair:["0,00007 m = 7 × 10⁻⁵ m · 5 salts a la dreta","0,00007 m = 7 × 10⁻⁵ m · 5 saltos a la derecha","0.00007 m = 7 × 10⁻⁵ m · 5 jumps right"],
- stemDiscovery:["Quan moc la coma cap a…, l’exponent és… perquè, per recuperar la mesura, he de…","Cuando muevo la coma hacia…, el exponente es… porque, para recuperar la medida, tengo que…","When I move the point to the…, the exponent is… because, to get back to the original measurement, I need to…"],
+ revealHair:["0,0005 m = 5 × 10⁻⁴ m. Per passar de 5 m a 0,0005 m, divideix per 10 quatre vegades.","0,0005 m = 5 × 10⁻⁴ m. Para pasar de 5 m a 0,0005 m, divide entre 10 cuatro veces.","0.0005 m = 5 × 10⁻⁴ m. To go from 5 m to 0.0005 m, divide by 10 four times."],
+ stemDiscovery:["Per escriure una mida amb menys zeros, podem multiplicar o dividir per 10 diverses vegades. L’exponent ens indica quina operació fem i quants cops.","Para escribir un tamaño con menos ceros, podemos multiplicar o dividir entre 10 varias veces. El exponente nos indica qué operación hacemos y cuántas veces.","To write a size with fewer zeros, we can multiply or divide by 10 several times. The exponent tells us which operation to do and how many times."],
  jumpDiscovery:["Comenceu amb les preguntes","Empezad con las preguntas","Start with the questions"],
 
  theoryIntro:["La notació científica escriu el mateix nombre amb una multiplicació per una potència de deu. Ens ajuda a llegir i comparar mesures amb moltes xifres.","La notación científica escribe el mismo número como una multiplicación por una potencia de diez. Nos ayuda a leer y comparar medidas con muchas cifras.","Scientific notation writes the same number as a multiplication by a power of ten. It helps us read and compare measurements with many digits."],
  formulaText:["El coeficient és el nombre que posem davant del ×. Val 1 o més, però menys de 10. L’exponent és el nombre petit que escrivim a sobre del 10.","El coeficiente es el número que ponemos delante del ×. Vale 1 o más, pero menos de 10. El exponente es el número pequeño que escribimos encima del 10.","The coefficient is the number before ×. It is at least 1 but less than 10. The exponent is the small number above the 10."],
  earthTitle:["Diàmetre de la Terra","Diámetro de la Tierra","Earth’s diameter"],
  earthValue:["≈ 12 700 000 m","≈ 12 700 000 m","≈ 12,700,000 m"],
- hairTitle:["Gruix d’un cabell al microscopi","Grosor de un pelo al microscopio","Width of a hair under a microscope"],
- hairValue:["Exemple: 0,00007 m","Ejemplo: 0,00007 m","Example: 0.00007 m"],
+ hairTitle:["Un gra de sal al microscopi","Un grano de sal al microscopio","A grain of salt under a microscope"],
+ hairValue:["Exemple: 0,0005 m (mig mil·límetre)","Ejemplo: 0,0005 m (medio milímetro)","Example: 0.0005 m (half a millimetre)"],
  step2:["Mira el nombre que tens abans de moure la coma. Compara’l amb els tres exemples.","Mira el número antes de mover la coma. Compáralo con los tres ejemplos.","Look at your number before moving the point. Compare it with these three examples."],
  signLarge:["10 o més","10 o más","10 or more"],
  signSmall:["Entre 0 i 1, sense incloure’ls","Entre 0 y 1, sin incluirlos","Between 0 and 1, excluding both"],
@@ -145,11 +155,9 @@ const copy = {
  courseHome:["Tots els materials de 2n d’ESO","Todos los materiales de 2.º de ESO","All Year 2 materials"],
 
  gameTitle:['Mou la coma!','¡Mueve la coma!','Move the dot!'],
- intro:['Desplaça la coma a esquerra o dreta, recupera el valor original i guanya una estrella per repte. Pots jugar amb els botons o les fletxes del teclat quan un botó de moviment té el focus.',
- 'Desplaza la coma a izquierda o derecha, recupera el valor original y gana una estrella por reto. Puedes usar los botones o las flechas del teclado cuando un botón de movimiento tiene el foco.',
- 'Move the decimal point left or right, recover the original value and earn one star per challenge. Use the buttons, or use the arrow keys when a move button has focus.'],
+ intro:["Tria el nivell i converteix sis nombres a notació científica. Mou la coma amb els botons o amb les fletxes del teclat quan un botó de moviment té el focus.","Elige el nivel y convierte seis números a notación científica. Mueve la coma con los botones o con las flechas del teclado cuando un botón de movimiento tiene el foco.","Choose a level and convert six numbers to scientific notation. Move the point with the buttons or use the arrow keys when a move button has focus."],
  levelLabel:['Nivell','Nivel','Level'],
- levels:[['1 · Entrenament','1 · Entrenamiento','1 · Training'],['2 · Viatge d’anada i tornada','2 · Viaje de ida y vuelta','2 · Round trip'],['3 · Missió científica','3 · Misión científica','3 · Science mission']],
+ levels:[["1 · Primers salts","1 · Primeros saltos","1 · First jumps"],["2 · Més xifres","2 · Más cifras","2 · More digits"],["3 · Molts zeros","3 · Muchos ceros","3 · Lots of zeros"]],
  counter:['Repte','Reto','Challenge'],
  normal:['Escriu en notació científica','Escribe en notación científica','Write in scientific notation'],
  expand:['Recupera el nombre decimal','Recupera el número decimal','Recover the decimal number'],
@@ -183,14 +191,47 @@ const copy = {
  light:['Velocitat aproximada de la llum (m/s)','Velocidad aproximada de la luz (m/s)','Approximate speed of light (m/s)'],
  hair:['Gruix d’un cabell (m)','Grosor de un pelo (m)','Width of a hair (m)']
 };
-const training = (start) => ({kind:'normal',start,power:0});
-const expand = (start,power,context) => ({kind:'expand',start,power,context});
-const repair = (start,power) => ({kind:'repair',start,power});
-const levels = [
- [training('52000'),training('0.004'),training('7200000'),training('0.035'),training('5'),training('0.00072')],
- [expand('2.4',4),expand('7.3',-3),training('2.5'),expand('8.15',0),expand('4.06',-4),training('0.00000304')],
- [expand('3',8,'light'),expand('7',-5,'hair'),repair('72',3),repair('0.8',-3),repair('20',-4),repair('0.06',-4)]
+const maxMistakes=6;
+const roundCount=6;
+const ranges=[
+ {powers:[-2,-1,0,1,2,3],minDigits:1,maxDigits:2},
+ {powers:[-4,-3,-2,0,3,4],minDigits:2,maxDigits:3},
+ {powers:[-8,-6,-4,4,6,8],minDigits:3,maxDigits:4}
 ];
+const randomInt=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+const seenNumbers=new Set();
+let questions=[];
+let mistakes=0;
+function randomQuestion(power,minDigits,maxDigits){
+ const count=randomInt(minDigits,maxDigits);
+ const floor=10**(count-1);
+ const size=9*floor;
+ const offset=randomInt(0,size-1);
+ for(let attempt=0;attempt<size;attempt++){
+  const digits=String(floor+(offset+attempt)%size).replace(/0+$/,'');
+  const point=power+1;
+  const start=point<=0?'0.'+'0'.repeat(-point)+digits:
+   point>=digits.length?digits.padEnd(point,'0'):digits.slice(0,point)+'.'+digits.slice(point);
+  if(!seenNumbers.has(start)){
+   seenNumbers.add(start);
+   return {kind:'normal', start, power:0};
+  }
+ }
+ return randomQuestion(power,maxDigits+1,maxDigits+1);
+}
+function makeQuestions(level){
+ const {powers,minDigits,maxDigits}=ranges[level];
+ const order=[...powers];
+ for(let i=order.length-1;i>0;i--){
+  const j=randomInt(0,i);
+  [order[i],order[j]]=[order[j],order[i]];
+ }
+ return order.map(power=>randomQuestion(power,minDigits,maxDigits));
+}
+function renderSkull(){
+ for(let i=0;i<maxMistakes;i++) $('skullPart'+i).dataset.revealed=String(i<mistakes);
+ $('skullStatus').textContent=tr('skullErrors')+' · '+mistakes+' / '+maxMistakes;
+}
 let lang = 0;
 let index = 0;
 let round;
@@ -209,7 +250,7 @@ function numberAt(digits, at) {
 function powerText(power) {
  return String(power).replace(/[0-9-]/g,character=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[character] || '⁻');
 }
-function currentLevel() {return levels[$('gameLevel').selectedIndex];}
+function currentLevel() {return questions;}
 function prepare(question) {
  const [integer,fraction=''] = question.start.split('.');
  const padding = question.kind==='expand' ? Math.max(0,1-integer.length-question.power) : 0;
@@ -298,11 +339,16 @@ function renderText() {
  for(const id of ["theoryTitle","theoryIntro","formulaText","stepsTitle","step1","step2","step3","step4","step5","step6","examplesTitle","exampleLarge","exampleSmall","exampleZero","jumpTheory","jumpGame","courseHome"]) $(id).textContent=tr(id);
  $('courseGame').textContent=tr('gameTitle');
  for(const id of ['gameTitle','intro','levelLabel','left','right','reset','powerLabel','hintLabel','check','finishTitle','finishText','reflect','replay','guideLabel','guideText','guideExample','readExample']) $(id).textContent=tr(id);
- const total = currentLevel().length;
+ for(const id of ['chooseLevel','startGame','skullTitle','skullHint']) $(id).textContent=tr(id);
+ if(!round) return;
+ renderSkull();
+ const total = roundCount;
  $('counter').textContent=tr('counter')+' '+Math.min(index+1,total)+' / '+total;
  $('score').textContent='★ '+score+' / '+total;
  $('progress').max=total;
  $('progress').value=score;
+ $('finishTitle').textContent=tr(mistakes===maxMistakes?'skullLost':'finishTitle');
+ $('finishText').textContent=mistakes===maxMistakes?tr('skullSolution')+' · '+numberAt(round.cells,round.target)+' × 10'+powerText(round.expectedPower):tr('finishText');
  $('finish').hidden=!finished;
  $('round').hidden=finished;
  if(finished) return;
@@ -329,6 +375,11 @@ function loadRound() {
  renderText();
 }
 function start() {
+ const level=$('gameLevel').selectedIndex-1;
+ if(level<0) return;
+ questions=makeQuestions(level);
+ mistakes=0;
+ $('gameBoard').hidden=false;
  index=0;
  score=0;
  finished=false;
@@ -347,14 +398,19 @@ function setLanguage(next) {
  document.querySelector('.skip').textContent=['Salta al contingut','Saltar al contenido','Skip to content'][lang];
  document.querySelector('.back').textContent=['2n d’ESO','2.º de ESO','Year 2'][lang];
  $('language').setAttribute('aria-label',['Idioma','Idioma','Language'][lang]);
- Array.from($('gameLevel').options,(option,i)=>{option.textContent=copy.levels[i][lang];});
+ Array.from($('gameLevel').options).slice(1).forEach((option,i)=>{option.textContent=copy.levels[i][lang];});
  for(const [i,button] of [...document.querySelectorAll('[data-lang]')].entries()) button.setAttribute('aria-pressed',String(i===lang));
  renderText();
  feedback($('gameFeedback').dataset.key);
 }
 for(const [index, button] of [...document.querySelectorAll('[data-lang]')].entries()) button.addEventListener('click',()=>setLanguage(index));
 for(const labels of copy.levels) $('gameLevel').append(new Option(labels[0]));
-$('gameLevel').addEventListener('change',start);
+$('gameLevel').addEventListener('change',()=>{$('startGame').disabled=$('gameLevel').selectedIndex===0;});
+$('startGame').addEventListener('click',()=>{
+ start();
+ $('mission').setAttribute('tabindex','-1');
+ $('mission').focus();
+});
 $('left').addEventListener('click',()=>move(-1));
 $('right').addEventListener('click',()=>move(1));
 $('moves').addEventListener('keydown',event=>{
@@ -374,8 +430,18 @@ $('reset').addEventListener('click',()=>{
 });
 $('check').addEventListener('click',()=>{
  if(solved) return;
- if(position!==round.target) return feedback('badPosition');
- if(round.kind!=='expand' && selected!==round.expectedPower) return feedback('badPower');
+ if(selected===null) return feedback('missingPower');
+ if(position!==round.target || selected!==round.expectedPower){
+  mistakes++;
+  renderSkull();
+  feedback(position!==round.target?'badPosition':'badPower');
+  if(mistakes===maxMistakes){
+   finished=true;
+   renderText();
+   $('finishTitle').focus();
+  }
+  return;
+ }
  solved=true;
  score++;
  feedback('win');
@@ -401,6 +467,5 @@ $('replay').addEventListener('click',()=>{
  $('mission').setAttribute('tabindex','-1');
  $('mission').focus();
 });
-start();
 setLanguage(0);
 </script></body></html>
