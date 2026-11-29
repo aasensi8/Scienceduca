@@ -35,6 +35,16 @@
 <section id="canvis">
 <h2>Canvis d’estat</h2>
 <p>En un canvi d’estat, la substància manté la composició. Quan el gel es fon, les molècules continuen sent d’aigua i guanyen llibertat de moviment.</p>
+<div id="phase-map" class="phase-map" hidden lang="ca">
+<div class="phase-head"><h3 data-copy="heading">Esquema interactiu</h3><button type="button" id="phase-language" lang="en">Switch to English</button></div>
+<p data-copy="help">Selecciona un estat o un canvi per llegir-ne l’explicació.</p>
+<p class="phase-energy gain" data-copy="gain">Absorbeix energia →</p>
+<div class="phase-direct"><button type="button" data-term="sublimation"><strong>Sublimació directa</strong><small>Sòlid → Gas</small></button></div>
+<div class="phase-flow"><button type="button" data-term="solid"><strong>Sòlid</strong></button><div><button type="button" data-term="melting"><strong>Fusió</strong><small>Sòlid → Líquid</small></button><button type="button" data-term="freezing"><strong>Solidificació</strong><small>Líquid → Sòlid</small></button></div><button type="button" data-term="liquid"><strong>Líquid</strong></button><div><button type="button" data-term="vaporization"><strong>Vaporització</strong><small>Líquid → Gas</small></button><button type="button" data-term="condensation"><strong>Condensació</strong><small>Gas → Líquid</small></button></div><button type="button" data-term="gas"><strong>Gas</strong></button></div>
+<div class="phase-direct"><button type="button" data-term="deposition"><strong>Sublimació inversa</strong><small>Gas → Sòlid</small></button></div>
+<p class="phase-energy loss" data-copy="loss">← Cedeix energia</p>
+<dialog id="phase-definition" aria-labelledby="phase-term" aria-describedby="phase-text"><h4 id="phase-term"></h4><p id="phase-text"></p><form method="dialog"><button data-copy="close" autofocus>Tanca</button></form></dialog>
+</div>
 <table><caption>Els sis canvis d’estat</caption><thead><tr><th scope="col">Si la substància absorbeix energia</th><th scope="col">Si la substància cedeix energia</th></tr></thead><tbody>
 <tr><td><strong>Fusió</strong><br>Sòlid → líquid</td><td><strong>Solidificació</strong><br>Líquid → sòlid</td></tr>
 <tr><td><strong>Vaporització</strong><br>Líquid → gas</td><td><strong>Condensació</strong><br>Gas → líquid</td></tr>
@@ -81,6 +91,25 @@
 .states details{border-top:1px solid var(--line,#8888);margin-top:.8rem;padding-top:.55rem}
 .states summary{cursor:pointer;font-weight:700}
 @media(max-width:720px){.states .three,.states .two{grid-template-columns:1fr}}
+
+.phase-map{margin:1.4rem 0;padding:clamp(.75rem,2vw,1.5rem);border:1px solid #ffffff30;border-radius:14px;background:#202024;color:#f9f6f6}
+.phase-map[hidden]{display:none}
+.phase-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.phase-head h3,.phase-map h4{margin:0;color:inherit}
+.states .phase-map button{margin:0;background:#ad1e2b}
+.states .phase-map [data-term]{background:#303036;border:1px solid #a79497;width:100%;min-height:46px;padding:.65rem .45rem}
+.states .phase-map [data-term]:hover{background:#4b353c}
+.phase-map button:focus-visible{outline:3px solid #ffc2c7;outline-offset:3px}
+.phase-map small{display:block;color:#ffccd0;font-weight:500}
+.phase-energy{padding:.5rem;text-align:center;border-radius:6px;font-weight:750}
+.phase-energy.gain{background:#681f2b}.phase-energy.loss{background:#174965}
+.phase-direct{margin:.65rem auto;width:min(100%,20rem)}
+.phase-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:.55rem}
+.phase-flow div{display:grid;gap:.4rem}
+.states .phase-flow>[data-term]{background:#ad1e2b;font-size:1.1rem}
+.phase-map dialog{margin:auto;max-width:min(32rem,calc(100% - 2rem));padding:1.5rem;border:1px solid #a79497;border-radius:14px;background:#202024;color:#fff}
+.phase-map dialog::backdrop{background:#000b}
+@media(max-width:780px){.phase-flow{grid-template-columns:1fr}.phase-flow div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script>
 (() => {
@@ -138,4 +167,54 @@
   draw(0);
 })();
 </script>
-<footer class="site-footer"><div class="container"><div class="footer-top"><div><a class="brand" href="../../../index.html"><img src="../../../assets/scienceduca-banner.png" alt="ScienceEduca" width="1254" height="480"></a><p>Un espai per aprendre ciència, fent ciència.</p></div><p>Materials didàctics i jocs educatius · Un projecte d’iAducació</p></div><div class="license">Els continguts educatius originals, llevat que s’indiqui una altra llicència, es publiquen sota <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0 · Reconeixement-CompartirIgual</a>. Podeu compartir-los i adaptar-los citant iAducació, enllaçant la llicència, indicant els canvis i mantenint la mateixa llicència. Se n’exclouen els continguts de tercers i el codi font.</div></div></footer></body></html>
+<footer class="site-footer"><div class="container"><div class="footer-top"><div><a class="brand" href="../../../index.html"><img src="../../../assets/scienceduca-banner.png" alt="ScienceEduca" width="1254" height="480"></a><p>Un espai per aprendre ciència, fent ciència.</p></div><p>Materials didàctics i jocs educatius · Un projecte d’iAducació</p></div><div class="license">Els continguts educatius originals, llevat que s’indiqui una altra llicència, es publiquen sota <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0 · Reconeixement-CompartirIgual</a>. Podeu compartir-los i adaptar-los citant iAducació, enllaçant la llicència, indicant els canvis i mantenint la mateixa llicència. Se n’exclouen els continguts de tercers i el codi font.</div></div></footer><script>
+(() => {
+  const terms = {"solid":["Sòlid","Solid","Les partícules estan molt juntes i vibren al voltant de posicions fixes. Un sòlid manté la forma i té un volum pràcticament constant.","The particles are very close together and vibrate in fixed positions. A solid keeps its shape and its volume stays almost the same."],"liquid":["Líquid","Liquid","Les partícules estan juntes i es poden desplaçar entre elles. El líquid s’adapta a la forma del recipient i manté un volum pràcticament constant.","The particles are close together and can move past each other. A liquid takes the shape of its container and its volume stays almost the same."],"gas":["Gas","Gas","Les partícules estan molt separades i es mouen en totes direccions. El gas s’estén fins a ocupar tot l’espai disponible.","The particles are far apart and move in all directions. A gas spreads out to fill all the space available."],"melting":["Fusió","Melting","Pas de sòlid a líquid. Quan el gel es fon, les molècules poden començar a desplaçar-se les unes respecte de les altres.","A solid changes into a liquid. When ice melts, its molecules can start to move past each other."],"freezing":["Solidificació","Freezing","Pas de líquid a sòlid. Quan l’aigua es congela, les molècules passen a vibrar al voltant de posicions fixes.","A liquid changes into a solid. When water freezes, its molecules vibrate in fixed positions."],"vaporization":["Vaporització","Vaporization","Pas de líquid a gas. Pot produir-se per evaporació a la superfície del líquid o per ebullició, amb bombolles de vapor a l’interior.","A liquid changes into a gas. This can happen by evaporation at the surface or by boiling, when bubbles of gas form inside the liquid."],"condensation":["Condensació","Condensation","Pas de gas a líquid. El vapor d’aigua pot formar gotetes quan es refreda en tocar un mirall fred.","A gas changes into a liquid. Water vapor can form drops when it cools down on a cold mirror."],"sublimation":["Sublimació directa","Sublimation","Pas directe de sòlid a gas. Per exemple, el gel sec es transforma en diòxid de carboni gasós.","A solid changes directly into a gas. For example, dry ice changes into carbon dioxide gas."],"deposition":["Sublimació inversa","Deposition","Pas directe de gas a sòlid. El gebre es pot formar quan el vapor d’aigua passa directament a cristalls de gel.","A gas changes directly into a solid. Frost can form when water vapor changes directly into ice crystals."]};
+  const routes = {"melting":["solid","liquid"],"freezing":["liquid","solid"],"vaporization":["liquid","gas"],"condensation":["gas","liquid"],"sublimation":["solid","gas"],"deposition":["gas","solid"]};
+  const copy = {
+    ca: {heading:'Esquema interactiu',help:'Selecciona un estat o un canvi per llegir-ne l’explicació.',gain:'Absorbeix energia →',loss:'← Cedeix energia',close:'Tanca'},
+    en: {heading:'Interactive diagram',help:'Select a state or a change to read its explanation.',gain:'Takes in energy →',loss:'← Releases energy',close:'Close'}
+  };
+  const map = document.getElementById('phase-map');
+  const language = document.getElementById('phase-language');
+  const dialog = document.getElementById('phase-definition');
+  if (typeof dialog.showModal !== 'function') return;
+  const buttons = [...map.querySelectorAll('[data-term]')];
+  let english = false;
+  let opener;
+  function renderLanguage() {
+    const labelIndex = Number(english);
+    map.lang = english ? 'en' : 'ca';
+    language.lang = english ? 'ca' : 'en';
+    language.textContent = english ? 'Canvia al català' : 'Switch to English';
+    for (const element of map.querySelectorAll('[data-copy]')) {
+      element.textContent = copy[map.lang][element.dataset.copy];
+    }
+    for (const button of buttons) {
+      const key = button.dataset.term;
+      button.querySelector('strong').textContent = terms[key][labelIndex];
+      if (routes[key]) {
+        button.querySelector('small').textContent = routes[key].map(state => terms[state][labelIndex]).join(' → ');
+      }
+    }
+  }
+  language.addEventListener('click', () => {
+    english = !english;
+    renderLanguage();
+  });
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      opener = button;
+      const term = terms[button.dataset.term];
+      document.getElementById('phase-term').textContent = term[Number(english)];
+      document.getElementById('phase-text').textContent = term[english ? 3 : 2];
+      dialog.showModal();
+    });
+  }
+  dialog.addEventListener('close', () => opener?.focus());
+  renderLanguage();
+  map.nextElementSibling.hidden = true;
+  map.hidden = false;
+})();
+</script>
+</body></html>
