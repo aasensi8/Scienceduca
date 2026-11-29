@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head><script>if(performance.getEntriesByType("navigation")[0]?.type==="reload"){history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);window.addEventListener("pageshow",()=>window.scrollTo({top:0,left:0,behavior:"instant"}),{once:true});}</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141414">
+<title>Mou la coma! · Scienceduca</title>
+<style>
+:root{--ink:#25283c;--muted:#67697a;--purple:#6252c7;--soft:#eeebff;--lime:#dfef9b;--paper:#f7f7f2;--line:#dedfd9;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button,a,input{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--purple)}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}a{color:inherit}header{background:#f7f7f2f5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.nav{max-width:1180px;margin:auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;text-decoration:none;letter-spacing:-.5px}.logo{display:inline-grid;place-items:center;background:var(--purple);color:white;width:35px;height:35px;border-radius:11px;margin-right:10px}nav{display:flex;gap:26px;font-size:14px;font-weight:600}nav a{text-decoration:none}nav a:hover{color:var(--purple)}.level{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}main{max-width:1124px;margin:auto;padding:0 28px}.hero{padding:66px 0 50px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}.eyebrow{color:var(--purple);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 15px}h1{font-size:clamp(40px,5.3vw,66px);line-height:1.04;letter-spacing:-3px;margin:0 0 22px;font-weight:800}h1 em{font-style:normal;color:var(--purple)}.lead{color:var(--muted);max-width:440px;font-size:17px}.button{display:inline-block;border:0;border-radius:9px;padding:11px 19px;background:var(--purple);color:white;font-weight:700;text-decoration:none;font-size:14px}.button.secondary{background:var(--white);color:var(--ink);border:1px solid var(--line)}.hero .button{margin-top:12px}.hero-note{margin-left:12px;font-size:12px;color:var(--muted)}.formula-card{background:var(--lime);border-radius:22px;padding:30px;position:relative;transform:rotate(2deg);box-shadow:7px 9px 0 #25283c0a}.formula-card>*{transform:rotate(-2deg)}.card-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.3px;font-weight:700}.formula{font-size:64px;line-height:1.5;text-align:center;font-weight:750;letter-spacing:-3px;padding:22px 0 6px}.formula .co{color:var(--purple)}.formula sup{font-size:36px;color:var(--purple)}.formula-labels{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid #25283c30;padding-top:18px;font-size:12px}.formula-labels strong{display:block;font-size:14px;margin-bottom:3px}.section-head{display:flex;gap:15px;align-items:baseline;margin-bottom:20px}.section-no{font-size:12px;color:var(--purple);font-weight:800}.section-head h2{margin:0;font-size:27px;letter-spacing:-.9px}.section-head .aside{margin-left:auto;font-size:12px;color:var(--muted)}section{margin-bottom:54px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.rule{border:1px solid var(--line);border-radius:14px;padding:22px;background:white}.rule .tag{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.rule h3{font-size:18px;margin:8px 0}.rule p{font-size:14px;color:var(--muted);margin:5px 0}.equation{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;margin-top:20px}.equation strong{color:var(--purple)}.note{font-size:13px;color:var(--muted);margin:14px 0}.lab{display:grid;grid-template-columns:310px 1fr;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}.controls{padding:27px;border-right:1px solid var(--line)}label{font-size:13px;font-weight:700;display:block;margin-bottom:7px}input{width:100%;min-width:0;border:1px solid #c8c9d4;border-radius:8px;padding:12px;background:white;color:var(--ink);font-family:ui-monospace,monospace}input:focus{border-color:var(--purple)}.help{font-size:12px;line-height:1.6;color:var(--muted);margin:9px 0 20px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);padding:7px 10px;font-size:12px;background:var(--paper);border-radius:7px;color:var(--ink)}.chip:hover,.chip.active{background:var(--soft);border-color:var(--purple);color:var(--purple)}.small-title{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted);margin:25px 0 10px}.lab-stage{padding:27px 30px;background:#fcfcff;min-width:0}.stage-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}.pill{font-size:11px;border-radius:20px;background:var(--soft);color:var(--purple);padding:4px 10px;font-weight:700}.digits{display:flex;align-items:baseline;justify-content:center;overflow-x:auto;padding:28px 0 10px;min-height:110px;font:clamp(23px,3vw,38px)/1.6 ui-monospace,monospace;white-space:nowrap}.digit{display:inline-block;min-width:.8em;text-align:center;border-bottom:2px solid #e4e1f3}.point{color:var(--purple);font-weight:900;background:#e4ddff;border-radius:5px;min-width:.55em;text-align:center}.move-caption{text-align:center;font-size:13px;color:var(--muted);min-height:44px;margin:0 0 15px}.step-actions{display:flex;justify-content:center;gap:8px}.result{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.result-label{font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:800}.result-value{font:700 25px ui-monospace,monospace;color:var(--purple);overflow-wrap:anywhere}.error{color:#a03138;font-size:13px;min-height:22px;margin:10px 0 0}.practice{display:grid;grid-template-columns:1fr 1.75fr;gap:40px;align-items:start}.practice-intro p{color:var(--muted);font-size:15px}.checklist{list-style:none;padding:0;font-size:13px;line-height:2.4}.checklist span{color:var(--purple);margin-right:9px}.quiz{background:white;border:1px solid var(--line);border-radius:18px;padding:28px}.quiz-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:10px}.progress{height:5px;background:var(--soft);border-radius:5px;margin:14px 0 22px;overflow:hidden}.progress div{height:100%;background:var(--purple);transition:width .3s}.quiz-number{font:700 clamp(24px,3vw,33px) ui-monospace,monospace;overflow-wrap:anywhere;margin:10px 0}.context{color:var(--muted);font-size:12px;min-height:20px;margin:0 0 22px}.answer{display:grid;grid-template-columns:minmax(0,1fr) auto 100px;align-items:end;gap:13px}.times{padding-bottom:12px;font-size:22px}.quiz-actions{display:flex;gap:10px;margin-top:22px}.feedback{font-size:14px;min-height:50px;margin:16px 0 0}.feedback.good{color:#3e6624}.feedback.bad{color:#a03138}.complete{text-align:center;padding:25px 0}.complete h3{font-size:28px}.complete-icon{background:var(--lime);border-radius:50%;width:65px;height:65px;display:grid;place-items:center;margin:auto;font-size:28px}footer{border-top:1px solid var(--line);padding:23px 28px;max-width:1124px;margin:auto;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:20px}[hidden]{display:none!important}@media(max-width:800px){.level,.section-head .aside{display:none}.hero{gap:30px}.hero-note{display:block;margin:10px 0}.formula{font-size:50px}.formula-card{padding:22px}.lab{grid-template-columns:260px 1fr}.practice{gap:25px;grid-template-columns:1fr 1.4fr}}@media(max-width:620px){.nav{padding:13px 18px}.brand{font-size:14px}.logo{width:29px;height:29px;margin-right:5px}nav{gap:12px;font-size:12px}main{padding:0 18px}.hero{grid-template-columns:1fr;padding-top:38px;gap:27px}.formula-card{transform:none}.formula-card>*{transform:none}.formula{padding:5px 0;font-size:58px}.rules,.lab,.practice{grid-template-columns:1fr}.rule{padding:18px}.equation{margin-top:10px}.controls{border-right:0;border-bottom:1px solid var(--line);padding:22px}.lab-stage{padding:22px}.practice{gap:12px}.quiz{padding:21px}.answer{grid-template-columns:minmax(0,1fr) auto 85px;gap:9px}.result{align-items:flex-start}.result-value{font-size:21px}h1{letter-spacing:-2px}.section-head h2{font-size:24px}footer{flex-direction:column;gap:5px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.reading-grid,.extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.reading-card,.exercise-group{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}.reading-card h3,.exercise-group h3{margin:0 0 12px;font-size:18px}.reading-card p{font-size:14px}.read-example{padding:13px 0;border-top:1px solid var(--line)}.read-example .equation{margin:0 0 5px}.spoken{color:var(--purple);font-weight:600;margin:0}.sentence-frame{background:var(--soft);padding:16px;border-radius:10px;font-size:15px}.exercise-list{padding-left:26px;margin:0}.exercise-list>li{padding:15px 0;border-bottom:1px solid var(--line)}.exercise-list>li:last-child{border:0}.exercise-number{font:600 19px ui-monospace,monospace;overflow-wrap:anywhere}.exercise-list details{margin-top:9px;font-size:13px}.exercise-list summary{cursor:pointer;color:var(--purple);width:fit-content;padding:4px 0;font-weight:600}.exercise-list summary:focus-visible{outline:3px solid var(--purple);outline-offset:3px}.exercise-list details p{background:var(--soft);padding:12px;border-radius:8px;margin:7px 0 0}.reflection{padding:16px 20px;background:#eaf0d9;border-radius:12px;font-size:14px;margin-top:20px}.section-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:0 0 20px;color:var(--purple)}@media(max-width:700px){.reading-grid,.extra-grid{grid-template-columns:1fr}}
+
+:root{color-scheme:dark;--ink:#f7f5f0;--muted:#c5c3be;--purple:#ff737b;--soft:#292323;--lime:#292323;--paper:#141414;--line:#454545;--white:#202020}
+body{background:var(--paper)}
+header{background:#141414f5}.brand-red{color:var(--purple)}.formula-card{transform:none;border:1px solid #454545;box-shadow:7px 9px 0 #09090966}.formula-labels{border-color:var(--line)}
+.rule,.lab,.quiz,input,.reading-card,.exercise-group,.lab-stage{background:var(--white)}
+.logo,.button:not(.secondary){color:#141414}.button:disabled{opacity:.6}.digit{border-color:var(--line)}.digits{justify-content:safe center}.point{background:#292323}
+.reflection{background:var(--soft)}
+.error,.feedback.bad{color:#ffb0a8}.feedback.good{color:#c4e6a5}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #ff9c66;outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-8rem;z-index:5;background:var(--white);color:var(--ink);padding:.75rem}.skip:focus{top:1rem}
+.analogy,.practice-tools{padding:1rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--white);margin:1rem 0}.analogy h3{margin-top:0}
+select{font:inherit;max-width:100%;padding:.6rem;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:.5rem}
+#quizNumber{overflow-wrap:anywhere}#resultValue{overflow-wrap:anywhere}#choices label{display:flex;align-items:flex-start;gap:.55rem;padding:.45rem 0}#choices input{width:auto;margin-top:.4rem}#choices{min-width:0;border:0;padding:0;margin:0 0 .8rem}
+.practice-tools label{display:block;font-weight:bold}.practice-tools p{margin:.5rem 0 0}.analogy li{margin:.45rem 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.brand{gap:0;display:flex;align-items:center}.brand img{width:44px;height:44px;margin-right:10px}
+.language{display:flex;align-items:center;gap:.35rem}.language button{font:inherit;font-size:.85rem;font-weight:700;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:.4rem;min-height:44px;padding:.35rem .6rem}.language [aria-pressed="true"]{background:#c92332;color:#f7f5f0}
+@media(max-width:650px){header .nav{flex-wrap:wrap;justify-content:space-between;gap:.35rem;padding:8px 14px}header nav{order:3;flex-basis:100%;justify-content:center}html{scroll-padding-top:120px}}
+
+.game{max-width:850px;margin:auto;padding-top:2rem}.game h1{font-size:clamp(2.4rem,8vw,5rem);margin:.35rem 0 1rem}.game p{max-width:64ch}.stage{background:#202020;border:1px solid #454545;border-radius:1.25rem;padding:clamp(1rem,4vw,2.3rem);margin:1.25rem 0}.stage-top,.game-actions,.powers{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.stage-top{justify-content:space-between}.stage-top strong{color:#ff737b}.rail-scroll{overflow-x:auto;padding-block:1.5rem 2rem}.rail{position:relative;display:grid;grid-template-columns:repeat(var(--count),2rem);width:max-content;margin:auto;padding:.25rem 0;font:700 1.6rem/1.4 ui-monospace,monospace;text-align:center}.cell{border-bottom:2px solid #454545}.cell.pad{color:#9b9790}.marker{position:absolute;top:.96rem;left:0;color:#ff737b;font-weight:900;transform:translateX(calc(var(--pos) * 2rem - .34rem));transition:transform .22s ease;background:#292323;border-radius:.2rem;padding:0 .1rem;line-height:1.1}.game-actions button,.powers button{min-height:44px}.powers button[aria-pressed=true]{background:#c92332;color:#f7f5f0;border-color:#c92332}.game details{margin-top:1rem}.game details summary{cursor:pointer;color:#ff737b;padding:.5rem 0}.readout{font:700 1.1rem ui-monospace,monospace}.goal{font-size:1.15rem}.stage progress{width:100%;accent-color:#ff737b;height:.6rem;display:block;margin:.6rem 0 1rem}.game .rules{margin-top:.75rem}.back{margin-left:auto;color:#f7f5f0}.game .feedback{min-height:1.75em}.game-level{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.brand img{width:clamp(118px,22vw,204px);height:auto;margin:0;display:block}.course-menu{position:relative;margin-left:auto}.course-menu summary{cursor:pointer}.course-menu nav{position:absolute;right:0;top:100%;display:grid;min-width:13rem;padding:.5rem;background:#202020;border:1px solid #454545;border-radius:.6rem}.course-menu nav a{display:block;padding:.45rem .5rem;white-space:normal}.theory{margin:1rem 0 2rem}.theory li{margin:.65rem 0;padding-inline-start:.2rem}.theory .formula-line{font:700 1.6rem ui-monospace,monospace;color:#ff737b}.theory .steps{display:grid;gap:.1rem}.theory h2,.theory h3{margin:.4rem 0}.game-links{display:flex;flex-wrap:wrap;gap:.65rem}.game #joc{scroll-margin-top:7rem}@media(max-width:460px){.course-menu{margin-left:0}.course-menu nav{left:0;right:auto}.language{margin-left:auto}}
+header{background:#080808;z-index:20}header .brand img,.sc-sidebar-brand img{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mix-blend-mode:lighten}.sc-sidebar-brand{background:#080808}.game{max-width:1050px;padding-bottom:2rem}.game h1{font-size:clamp(2.55rem,7vw,4.9rem);letter-spacing:-.055em}.game #teoria,.game #joc{scroll-margin-top:7.5rem}
+.theory{background:#191919}.theory .steps{margin:1rem 0 1.5rem;padding:0;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.theory .steps li{margin:0;padding:.85rem;background:#202020;border:1px solid #454545;border-radius:.8rem;min-width:0;display:flex;flex-direction:column;gap:.55rem}.step-heading{display:flex;gap:.55rem;align-items:center}.step-heading h4{margin:0;font-size:1rem}.step-number{background:#c92332;color:white;font-weight:800;border-radius:.42rem;min-width:1.7rem;text-align:center}.theory .steps p{margin:0;color:#dedad2;font-size:.9rem;line-height:1.45}.step-visual{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;min-height:4rem;background:#141414;border-radius:.55rem;color:#f7f5f0;padding:.4rem}.chip-math,.mini-rail,.arrows,.sign-cards,.jumps{font:700 clamp(.82rem,2vw,1.14rem) ui-monospace,monospace}.step-visual b,.step-visual i,.arrows{color:#ff737b}.mini-rail,.sign-cards,.jumps{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22rem}.mini-rail span,.mini-rail b,.sign-cards span,.jumps b{background:#252525;border:1px solid #454545;border-radius:.3rem;padding:.18rem .28rem}.sign-cards b{display:block;text-align:center}.jumps b+b:before{content:'› ';color:#f7f5f0}.worked-examples{padding:0;list-style:none;display:grid;gap:.4rem}.theory .worked-examples li{margin:0;padding:.55rem .75rem;background:#141414;border-inline-start:3px solid #ff737b;border-radius:.35rem}
+.game-board{padding:0;background:#191919;overflow:hidden;border-top:4px solid #c92332;box-shadow:0 16px 40px #0006}.game-board .stage-top{padding:1rem 1.2rem .4rem;background:#222020}.game-board #score{color:#ffda85;font-weight:750}.game-board progress{margin:0;height:.48rem;border:0;border-radius:0}.game-board #round,.game-board #finish{padding:clamp(.75rem,3vw,1.6rem)}.mission-head{display:flex;gap:.65rem 1.2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:.75rem}.mission-head h2,.mission-head .goal{margin:0}.mission-head h2{font-size:clamp(1.15rem,3vw,1.6rem)}.mission-head .goal{font:700 clamp(.95rem,2.5vw,1.25rem) ui-monospace,monospace;background:#292323;border:1px solid #58363a;padding:.45rem .7rem;border-radius:.55rem;overflow-wrap:anywhere}.console{padding:.65rem;background:#111;border:1px solid #454545;border-radius:.85rem}.console .rail-scroll{padding:.5rem .65rem 1rem}.rail{--cell-size:clamp(1.35rem,6vw,3.25rem);grid-template-columns:repeat(var(--count),var(--cell-size));gap:0;color:#f7f5f0;font-size:clamp(1.15rem,4vw,2rem);padding:.15rem 0}.rail .cell{background:#252525;border:1px solid #454545;border-radius:.45rem;margin-inline:.09rem;padding:.25rem 0}.rail .cell.pad{background:#191919}.rail .marker{z-index:1;top:auto;bottom:-.47rem;transform:translateX(calc(var(--pos) * var(--cell-size) - 50%));background:#c92332;color:white;border-radius:.35rem;padding:.12rem .25rem;line-height:.8;box-shadow:0 0 0 2px #111}.rail-info{display:flex;justify-content:center;flex-wrap:wrap;gap:.35rem 1rem;margin-bottom:.65rem}.rail-info p{margin:0;font-size:.86rem}.jump-counter{color:#ffda85;font-weight:700}.console .game-actions{justify-content:center}.console #left,.console #right{background:#292323;border-color:#744149}.console #reset{background:transparent}.power-panel{margin:.7rem 0;padding:.65rem .8rem;background:#222;border:1px solid #454545;border-radius:.65rem}.power-panel p{margin:0 0 .4rem}.game-board #hint{margin-top:.55rem}.game-footer{margin-top:.55rem;display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;justify-content:space-between}.game-footer p{margin:0}.game-footer .game-actions{margin-inline-start:auto}
+@media(max-width:620px){.theory .steps{grid-template-columns:1fr}.course-menu{display:none}.game .game-board #round{padding:.65rem}.console #reset{font-size:.8rem;padding-inline:.5rem}}
+
+.size-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.size-photos figure{min-width:0;margin:0;border:1px solid #454545;background:#141414;border-radius:.75rem;overflow:hidden}
+.size-photos img{display:block;width:100%;height:clamp(9rem,23vw,15rem);object-fit:contain;background:#0d0d0d}
+.size-photos figcaption{display:grid;gap:.3rem;padding:.65rem .8rem}.size-photos figcaption span{color:#ffb2b7;font-size:1rem;font-weight:700}.size-photos small{color:#c5c3be}
+.theory .sign-guide{display:grid;gap:.4rem;list-style:none;padding:0;margin:0}.theory .sign-guide li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.4rem .6rem;background:#151515}.sign-guide li span,.direction-guide{display:grid;gap:.2rem}.sign-guide strong{font:700 1.1rem ui-monospace,monospace}.sign-guide b{color:#ffb2b7;white-space:nowrap}.sign-guide small{color:#dedad2}.direction-guide{padding:.55rem .65rem;border-left:3px solid #ff737b;background:#151515;border-radius:.35rem}.direction-guide strong{font-size:.9rem}
+.guided{padding:.8rem;border:1px solid #704049;background:#171616;border-radius:.7rem;margin-bottom:1rem}.guided h3{font-size:1.1rem}.guided p{margin:.35rem 0 .6rem}.guided output{display:block;margin:.65rem 0;padding:.65rem;background:#292323;border-radius:.35rem;font:700 clamp(.9rem,2.8vw,1.18rem) ui-monospace,monospace;overflow-wrap:anywhere}.guided [aria-pressed=true]{border-color:#ff737b;color:#ffb2b7}
+@media(max-width:520px){.size-photos{grid-template-columns:1fr}}
+.setup-formula{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.5}.sign-guide li strong{white-space:nowrap}.sign-guide li strong [data-decimal]{display:inline}.jump-sequence{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap;font:700 .95rem ui-monospace,monospace}.jump-sequence span{white-space:nowrap}.worked-examples+.guided{margin-top:1rem}
+#descobrim,#pas-a-pas{scroll-margin-top:2rem}#pas-a-pas{margin-top:1.6rem;padding-top:1.15rem;border-top:1px solid #454545}.discovery-questions{display:grid;gap:.45rem}.game .discovery-question,.game .discovery-reveal{margin:0;border:1px solid #454545;background:#202020;border-radius:.65rem}.game .discovery-question summary,.game .discovery-reveal summary{min-height:44px;padding:.65rem .75rem;cursor:pointer;color:#f7f5f0}.discovery-question summary b{display:inline-block;background:#c92332;color:white;border-radius:.35rem;text-align:center;min-width:1.5rem;margin-inline-end:.5rem}.game .discovery-question p,.game .discovery-reveal p{margin:.25rem .8rem .75rem}.game .discovery-reveal{margin-top:.75rem;border-inline-start:3px solid #ff737b}.game .discovery-reveal summary{color:#ffb2b7;font-weight:700}
+.skull-panel{display:flex;align-items:center;gap:clamp(.6rem,3vw,1.25rem);padding:.65rem 1rem;background:#222020;border-bottom:1px solid #454545}.skull-panel svg{width:clamp(64px,15vw,108px);flex:none}.skull-panel svg g{fill:#f7f5f0;opacity:0}.skull-panel svg g[data-revealed=true]{opacity:1}.skull-panel .skull-hole{fill:#352126;stroke:#ff737b;stroke-width:2}.skull-panel .skull-teeth{fill:none;stroke:#352126;stroke-width:3;stroke-linecap:round}.skull-panel p{margin:.1rem 0;font-size:.9rem}.skull-panel #skullStatus{font-weight:800;color:#ffb2b7}
+
+.arcade-skull .bone{fill:#f7f5f0;stroke:#895555;stroke-width:2;stroke-linejoin:round}.arcade-skull .ridge{fill:none;stroke:#ff9a96;stroke-width:3;stroke-linecap:round}.arcade-skull .eye{fill:#201016;stroke:#c92332;stroke-width:2}.arcade-skull .teeth{fill:none;stroke:#fff5ea;stroke-width:6;stroke-linecap:round}
+#powerEntry{display:block;width:min(12rem,100%);margin-top:.3rem}#counter{font-size:.85rem;color:#dedad2}#gameOver{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:radial-gradient(ellipse,#3e101b,#08080a 76%);color:#fff;padding:1rem;overflow:auto}#gameOver::backdrop{background:#08080a}#gameOver .over-content{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}#gameOver svg{width:min(76vw,52vh,480px);height:auto;filter:drop-shadow(0 0 25px #87152f)}#gameOver h2{font:900 clamp(2.4rem,10vw,7.5rem)/1 system-ui;margin:.05em 0 .3em;color:#ff737b;text-shadow:0 5px #481420}#gameOver .laugh{color:#ffbaab;font-weight:900;letter-spacing:.15em}#gameOver[open] .jaw{animation:cackle .22s ease-in-out 8;transform-origin:90px 110px}@keyframes cackle{50%{transform:translateY(7px) scaleY(1.16)}}
+</style>
+<script src="../../assets/sidebar.js?v=20261129-jocs-notacio" defer></script></head>
+<body>
+<a class="skip" href="#top">Skip to content</a><header><div class="nav"><a class="brand" href="../../index.html"><img src="../../assets/scienceduca-banner.png" width="1254" height="480" alt="Scienceduca"></a><details class="course-menu"><summary class="back">2n d’ESO</summary><nav aria-label="2n d’ESO"><a id="courseHome" href="../../materials/2n-eso/index.html">Tots els materials de 2n d’ESO</a><a id="courseGame" href="./index.html" aria-current="page">Mou la coma!</a></nav></details><div class="language" id="language" role="group" aria-label="Language"><button type="button" data-lang="ca" lang="ca" aria-label="Català">CAT</button><button type="button" data-lang="es" lang="es" aria-label="Español">ESP</button><button type="button" data-lang="en" lang="en" aria-label="English">ENG</button></div></div></header>
+<main class="game" id="top" tabindex="-1">
+<h1 id="gameTitle">Mou la coma!</h1>
+<div class="game-links"><a class="button secondary" id="jumpDiscovery" href="#descobrim">Comenceu amb les preguntes</a><a class="button secondary" id="jumpTheory" href="#pas-a-pas">Aprèn els sis passos</a><a class="button" id="jumpGame" href="#joc">Ves al joc</a></div>
+<p id="intro"></p>
+<div class="game-level" id="joc"><button class="button" id="startGame" type="button"></button></div>
+<section class="stage game-board" id="gameBoard" aria-labelledby="counter" hidden>
+<div class="stage-top"><div><strong id="currentLevelLabel"></strong><br><span id="counter"></span></div><span id="score"></span></div>
+<progress id="progress" aria-labelledby="counter"></progress>
+<div class="skull-panel" aria-labelledby="skullTitle"><svg class="arcade-skull" viewBox="0 0 180 180" aria-hidden="true">
+<g id="skullPart0" data-revealed="false"><path class="bone" d="M27 94C16 75 16 50 30 29C44 9 67 5 90 5S136 9 150 29C164 50 164 75 153 94L137 109H43Z"/><path class="ridge" d="M38 43Q56 15 90 17Q124 15 142 43"/></g>
+<g id="skullPart1" data-revealed="false"><path class="bone" d="M26 78L30 108Q34 126 57 124L64 107L48 91Z"/></g>
+<g id="skullPart2" data-revealed="false"><path class="bone" d="M154 78L150 108Q146 126 123 124L116 107L132 91Z"/></g>
+<g id="skullPart3" data-revealed="false"><path class="eye" d="M39 72Q51 58 74 72Q72 99 49 96Q35 93 39 72ZM141 72Q129 58 106 72Q108 99 131 96Q145 93 141 72Z"/><path class="eye" d="M90 88L78 109Q85 112 90 106Q95 112 102 109Z"/></g>
+<g id="skullPart4" data-revealed="false" class="jaw"><path class="bone" d="M53 111Q90 126 127 111L119 144Q90 166 61 144Z"/><path class="eye" d="M59 118Q90 132 121 118L116 135Q90 149 64 135Z"/></g>
+<g id="skullPart5" data-revealed="false" class="jaw"><path class="teeth" d="M69 123L71 138M81 127L82 142M92 128V143M104 126L103 141M115 123L113 137"/></g></svg><div><strong id="skullTitle"></strong><p id="skullHint"></p><p id="skullStatus" aria-live="polite"></p></div></div><div id="round">
+<div class="mission-head"><h2 id="mission"></h2><p class="goal" id="goal"></p></div><div class="console">
+<div class="rail-scroll"><div class="rail" id="rail" aria-hidden="true"><span class="marker" id="marker"></span></div></div>
+<div class="rail-info"><p class="readout" id="readout" aria-live="polite"></p><p class="jump-counter" id="jumpCounter"></p></div>
+<div class="game-actions" id="moves"><button type="button" class="button secondary" id="left"></button><button type="button" class="button secondary" id="right"></button><button type="button" class="button secondary" id="reset"></button></div>
+</div><div class="power-panel" id="powerGroup"><p id="powerLabel"></p><div id="typedGroup" hidden><label id="typedPower" for="powerEntry"></label><input id="powerEntry" type="text" autocomplete="off" spellcheck="false"></div><div id="powers" class="powers" role="group" aria-labelledby="powerLabel"></div></div>
+<details id="hint"><summary id="hintLabel"></summary><p id="hintText"></p></details>
+<div class="game-footer"><p class="feedback" id="gameFeedback" role="status"></p>
+<div class="game-actions"><button type="button" class="button" id="check"></button><button type="button" class="button" id="next" hidden></button></div></div>
+</div>
+<div id="finish" hidden><h2 id="finishTitle" tabindex="-1"></h2><p id="finishText"></p><p id="reflect"></p><button type="button" id="replay" class="button"></button></div>
+</section>
+<details><summary id="guideLabel"></summary><p id="guideText"></p><p id="guideExample"></p><p id="readExample"></p></details>
+<section class="stage theory" id="teoria" aria-labelledby="theoryTitle">
+<section id="descobrim" aria-labelledby="discoverTitle"><h2 id="discoverTitle"></h2><p id="discoverIntro"></p><div class="size-photos">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/The_Blue_Marble%2C_AS17-148-22727.jpg/500px-The_Blue_Marble%2C_AS17-148-22727.jpg" width="500" height="500" alt="" loading="lazy"><figcaption><strong id="earthTitle"></strong><span id="earthValue"></span><small><a href="https://science.nasa.gov/resource/the-blue-marble/">NASA · Apollo 17</a></small></figcaption></figure>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Esch_coli.jpg" width="700" height="475" alt="" loading="lazy"><figcaption><strong id="hairTitle"></strong><span id="hairValue"></span><small><a href="https://commons.wikimedia.org/wiki/File:Esch_coli.jpg">CDC · Public Health Image Library</a></small></figcaption></figure></div><div class="discovery-questions"><details class="discovery-question"><summary><b aria-hidden="true">1</b><span id="qObserve"></span></summary><p id="hObserve"></p></details><details class="discovery-question"><summary><b aria-hidden="true">2</b><span id="qPredict"></span></summary><p id="hPredict"></p></details><details class="discovery-question"><summary><b aria-hidden="true">3</b><span id="qExplain"></span></summary><p id="hExplain"></p></details></div><details class="discovery-reveal"><summary id="revealPattern"></summary><p id="revealEarth"></p><p id="revealHair"></p><p id="stemDiscovery"></p></details></section><div id="pas-a-pas"><h2 id="theoryTitle"></h2><p id="theoryIntro"></p><p class="formula-line">a × 10<sup>n</sup></p><p id="formulaText"></p>
+<h3 id="stepsTitle"></h3><ol class="steps"><li><div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h4 id="stepName1"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math setup-formula"><i>□</i> × <b>10</b><sup>□</sup></span></div><p id="step1"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h4 id="stepName2"></h4></div><p id="step2"></p><ul class="sign-guide"><li><span><strong>52000</strong><small id="signLarge"></small></span><b id="signPlus"></b></li><li><span><strong>0<span data-decimal>,</span>004</strong><small id="signSmall"></small></span><b id="signMinus"></b></li><li><span><strong>5</strong><small id="signMiddle"></small></span><b id="signZero"></b></li></ul></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h4 id="stepName3"></h4></div><div class="step-visual" aria-hidden="true"><span class="mini-rail"><b>5</b><i data-decimal>,</i><span>2</span><span>0</span><span>0</span><span>0</span></span><span class="arrows">⟵ ⟵ ⟵ ⟵</span></div><p id="step3"></p><div class="direction-guide"><p id="moveIntro"></p><strong id="moveLeft"></strong><strong id="moveRight"></strong><strong id="moveNone"></strong></div></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">4</span><h4 id="stepName4"></h4></div><div class="step-visual" aria-hidden="true"><span class="jump-sequence"><span>52000<span data-decimal>,</span></span><b>→</b><span>5200<span data-decimal>,</span>0</span><b>→</b><span>520<span data-decimal>,</span>00</span><b>→</b><span>52<span data-decimal>,</span>000</span><b>→</b><span>5<span data-decimal>,</span>2000</span></span></div><p id="step4"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">5</span><h4 id="stepName5"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal>,</span>2 × 10<sup><b>4</b></sup></span></div><p id="step5"></p></li><li><div class="step-heading"><span class="step-number" aria-hidden="true">6</span><h4 id="stepName6"></h4></div><div class="step-visual" aria-hidden="true"><span class="chip-math">5<span data-decimal>,</span>2 × 10 000</span><span class="chip-math">⟶ 52 000 <b>✓</b></span></div><p id="step6"></p></li></ol>
+<h3 id="examplesTitle"></h3><ul class="worked-examples"><li id="exampleLarge"></li><li id="exampleSmall"></li><li id="exampleZero"></li></ul><section class="guided" aria-labelledby="demoTitle"><h3 id="demoTitle"></h3><p id="demoIntro"></p><div class="game-actions"><button type="button" class="button secondary" id="demoBig">52 000</button><button type="button" class="button secondary" id="demoSmall"></button></div><output id="demoNumber" aria-live="polite"></output><div class="game-actions"><button type="button" class="button secondary" id="demoBack"></button><button type="button" class="button" id="demoNext"></button></div></section></div>
+</section></main><dialog id="gameOver" aria-labelledby="overTitle"><div class="over-content"><svg class="arcade-skull" viewBox="0 0 180 180" aria-hidden="true">
+<g><path class="bone" d="M27 94C16 75 16 50 30 29C44 9 67 5 90 5S136 9 150 29C164 50 164 75 153 94L137 109H43Z"/><path class="ridge" d="M38 43Q56 15 90 17Q124 15 142 43"/></g>
+<g><path class="bone" d="M26 78L30 108Q34 126 57 124L64 107L48 91Z"/></g>
+<g><path class="bone" d="M154 78L150 108Q146 126 123 124L116 107L132 91Z"/></g>
+<g><path class="eye" d="M39 72Q51 58 74 72Q72 99 49 96Q35 93 39 72ZM141 72Q129 58 106 72Q108 99 131 96Q145 93 141 72Z"/><path class="eye" d="M90 88L78 109Q85 112 90 106Q95 112 102 109Z"/></g>
+<g class="jaw"><path class="bone" d="M53 111Q90 126 127 111L119 144Q90 166 61 144Z"/><path class="eye" d="M59 118Q90 132 121 118L116 135Q90 149 64 135Z"/></g>
+<g class="jaw"><path class="teeth" d="M69 123L71 138M81 127L82 142M92 128V143M104 126L103 141M115 123L113 137"/></g></svg><div class="laugh" aria-hidden="true">HA! HA! HA!</div><h2 id="overTitle">GAME OVER</h2><button class="button" id="closeOver" type="button" autofocus></button></div></dialog><script>
+'use strict';
+const $ = id => document.getElementById(id);
+const visualLabels = [
+ ['Posem el 10','Ponemos el 10','Write the 10'],
+ ['Decidim el signe','Decidimos el signo','Choose the sign'],
+ ['Movem la coma','Movemos la coma','Move the decimal point'],
+ ['Comptem els salts','Contamos los saltos','Count the jumps'],
+ ['Anotem el resultat','Anotamos el resultado','Write the result'],
+ ['Recuperem el valor inicial','Recuperamos el valor inicial','Recover the original value']
+];
+const jumpLabel=['Salts des de l’inici','Saltos desde el inicio','Jumps from the start'];
+const copy = {
+ missingTyped:["Escriu un exponent enter, com ara −3, 0 o 4.","Escribe un exponente entero, como −3, 0 o 4.","Enter a whole-number exponent, such as −3, 0 or 4."],
+ typedPower:["Escriu l’exponent amb el seu signe","Escribe el exponente con su signo","Type the exponent with its sign"],
+ levelUp:["Puja de nivell →","Sube de nivel →","Next level →"],
+ closeOver:["Prem qualsevol tecla o toca per continuar","Pulsa cualquier tecla o toca para continuar","Press any key or tap to continue"],
+ skullHint:["Cada errada en comprovar la resposta en revela una part. A les sis errades s’acaba la partida.","Cada error al comprobar la respuesta revela una parte. A los seis errores termina la partida.","Each wrong answer reveals one part. The game ends after six mistakes."],
+ skullSolution:["La solució d’aquest repte era","La solución de este reto era","The answer to this challenge was"],
+ skullLost:["La calavera s’ha completat","La calavera se ha completado","The skull is complete"],
+ missingPower:["Tria una potència de deu abans de comprovar.","Elige una potencia de diez antes de comprobar.","Choose a power of ten before checking."],
+ skullErrors:["Errades","Errores","Mistakes"],
+ skullTitle:["Calavera","Calavera","Skull"],
+ startGame:["Comença la partida","Empieza la partida","Start game"],
+ chooseLevel:["Tria un nivell","Elige un nivel","Choose a level"],
+ discoverTitle:["De la Terra a un bacteri","De la Tierra a una bacteria","From Earth to a bacterium"],
+ discoverIntro:["Imagina que tens una cinta d’1 metre. Mirarem dues mides i descobrirem com escriure-les amb menys zeros.","Imagina que tienes una cinta de 1 metro. Miraremos dos tamaños y descubriremos cómo escribirlos con menos ceros.","Imagine you have a 1-metre tape. We will look at two sizes and find a way to write them with fewer zeros."],
+ qObserve:["Què és més llarg que la cinta d’1 metre? Què és més petit?","¿Qué es más largo que la cinta de 1 metro? ¿Qué es más pequeño?","Which is longer than the 1-metre tape? Which is smaller?"],
+ hObserve:["Imagina la cinta estesa a terra. Un bacteri és tan petit que necessites un microscopi per veure’l. Ara imagina la mateixa cinta al costat de la Terra.","Imagina la cinta extendida en el suelo. Una bacteria es tan pequeña que necesitas un microscopio para verla. Ahora imagina la cinta junto a la Tierra.","Imagine the tape stretched on the floor. A bacterium is so small that you need a microscope to see it. Now imagine the same tape next to Earth."],
+ qPredict:["Si ajuntes 10 grups de 3 peces, quantes peces tens? I si en fas 100 grups?","Si juntas 10 grupos de 3 piezas, ¿cuántas piezas tienes? ¿Y si haces 100 grupos?","If you make 10 groups of 3 blocks, how many blocks do you have? What if you make 100 groups?"],
+ hPredict:["3 × 10 = 30 i 3 × 100 = 300. El 3 es manté. El que canvia és el nombre de grups de peces.","3 × 10 = 30 y 3 × 100 = 300. El 3 se mantiene. Lo que cambia es el número de grupos de piezas.","3 × 10 = 30 and 3 × 100 = 300. The 3 stays the same. The number of groups changes."],
+ qExplain:["Imagina una rajola de xocolata amb 10 parts iguals. Quina quantitat és més petita: una part o la rajola sencera? Què passa si aquella part la tornes a dividir en 10?","Imagina una tableta de chocolate con 10 partes iguales. ¿Qué cantidad es menor: una parte o la tableta entera? ¿Qué pasa si vuelves a dividir esa parte en 10?","Imagine a chocolate bar with 10 equal parts. Which is smaller: one part or the whole bar? What happens if you divide that part into 10 again?"],
+ hExplain:["Cada cop que divideixes per 10, cada tros és més petit. D’una rajola en pots obtenir 10 dècimes. Si divideixes cada dècima en 10, obtens 100 centèsimes.","Cada vez que divides entre 10, cada trozo es más pequeño. De una tableta puedes obtener 10 décimas. Si divides cada décima en 10, obtienes 100 centésimas.","Every time you divide by 10, each piece gets smaller. One bar gives you 10 tenths. Divide each tenth into 10 and you get 100 hundredths."],
+ revealPattern:["Descobriu com s’escriuen les dues mides","Descubrid cómo se escriben los dos tamaños","Discover how to write both sizes"],
+ revealEarth:["12 700 000 m = 1,27 × 10⁷ m · 7 salts a l’esquerra","12 700 000 m = 1,27 × 10⁷ m · 7 saltos a la izquierda","12,700,000 m = 1.27 × 10⁷ m · 7 jumps left"],
+ revealHair:["0,000002 m = 2 × 10⁻⁶ m. Per passar de 2 m a 0,000002 m, divideix per 10 sis vegades.","0,000002 m = 2 × 10⁻⁶ m. Para pasar de 2 m a 0,000002 m, divide entre 10 seis veces.","0.000002 m = 2 × 10⁻⁶ m. To go from 2 m to 0.000002 m, divide by 10 six times."],
+ stemDiscovery:["Per escriure una mida amb menys zeros, podem multiplicar o dividir per 10 diverses vegades. L’exponent ens indica quina operació fem i quants cops.","Para escribir un tamaño con menos ceros, podemos multiplicar o dividir entre 10 varias veces. El exponente nos indica qué operación hacemos y cuántas veces.","To write a size with fewer zeros, we can multiply or divide by 10 several times. The exponent tells us which operation to do and how many times."],
+ jumpDiscovery:["Comenceu amb les preguntes","Empezad con las preguntas","Start with the questions"],
+
+ theoryIntro:["La notació científica escriu el mateix nombre amb una multiplicació per una potència de deu. Ens ajuda a llegir i comparar mesures amb moltes xifres.","La notación científica escribe el mismo número como una multiplicación por una potencia de diez. Nos ayuda a leer y comparar medidas con muchas cifras.","Scientific notation writes the same number as a multiplication by a power of ten. It helps us read and compare measurements with many digits."],
+ formulaText:["El coeficient és el nombre que posem davant del ×. Val 1 o més, però menys de 10. L’exponent és el nombre petit que escrivim a sobre del 10.","El coeficiente es el número que ponemos delante del ×. Vale 1 o más, pero menos de 10. El exponente es el número pequeño que escribimos encima del 10.","The coefficient is the number before ×. It is at least 1 but less than 10. The exponent is the small number above the 10."],
+ earthTitle:["Diàmetre de la Terra","Diámetro de la Tierra","Earth’s diameter"],
+ earthValue:["≈ 12 700 000 m","≈ 12 700 000 m","≈ 12,700,000 m"],
+ hairTitle:["Bacteris Escherichia coli al microscopi","Bacterias Escherichia coli al microscopio","Escherichia coli bacteria under a microscope"],
+ hairValue:["Longitud d’exemple: 0,000002 m (2 micròmetres)","Longitud de ejemplo: 0,000002 m (2 micrómetros)","Example length: 0.000002 m (2 micrometres)"],
+ step2:["Mira el nombre que tens abans de moure la coma. Compara’l amb els tres exemples.","Mira el número antes de mover la coma. Compáralo con los tres ejemplos.","Look at your number before moving the point. Compare it with these three examples."],
+ signLarge:["10 o més","10 o más","10 or more"],
+ signSmall:["Entre 0 i 1, sense incloure’ls","Entre 0 y 1, sin incluirlos","Between 0 and 1, excluding both"],
+ signMiddle:["D’1 fins a menys de 10","De 1 hasta menos de 10","From 1 up to, but below, 10"],
+ signPlus:["+ Positiu","+ Positivo","+ Positive"],
+ signMinus:["− Negatiu","− Negativo","− Negative"],
+ signZero:["0 Zero","0 Cero","0 Zero"],
+ step3:["Busca la primera xifra diferent de zero i posa la coma just després. Si no hi ha coma escrita, imagina-la al final.","Busca la primera cifra distinta de cero y coloca la coma justo después. Si no hay coma escrita, imagínala al final.","Find the first non-zero digit and put the point just after it. If there is no point, imagine it at the end."],
+ moveIntro:["Quan passes a notació científica:","Cuando pasas a notación científica:","When you convert to scientific notation:"],
+ moveLeft:["← Cap a l’esquerra: exponent positiu (+)","← Hacia la izquierda: exponente positivo (+)","← Left: positive exponent (+)"],
+ moveRight:["→ Cap a la dreta: exponent negatiu (−)","→ Hacia la derecha: exponente negativo (−)","→ Right: negative exponent (−)"],
+ moveNone:["• Sense salts: exponent zero","• Sin saltos: exponente cero","• No jumps: zero exponent"],
+ demoTitle:["Prova guiada abans del joc","Prueba guiada antes del juego","Guided practice before the game"],
+ demoIntro:["Tria un nombre i segueix els salts d’un en un. Fixa’t en la primera xifra diferent de zero.","Elige un número y sigue los saltos uno a uno. Fíjate en la primera cifra distinta de cero.","Choose a number and follow the jumps one at a time. Look for the first non-zero digit."],
+ demoBack:["← Pas anterior","← Paso anterior","← Previous step"],
+ demoNext:["Fes un salt","Da un salto","Make one jump"],
+ demoCount:["Salts","Saltos","Jumps"],
+ demoAnswer:["Resultat","Resultado","Result"],
+
+ theoryTitle:["Què és la notació científica?","¿Qué es la notación científica?","What is scientific notation?"],
+
+
+ stepsTitle:["Com ho fem? Sis passos","¿Cómo se hace? Seis pasos","How do you do it? Six steps"],
+ step1:["Posem el 10. Preparem l’expressió ___ × 10ⁿ.","Ponemos el 10. Preparamos la expresión ___ × 10ⁿ.","Write the 10. Set up ___ × 10ⁿ."],
+
+
+ step4:["En l’exemple de 52 000, cada fletxa representa un salt de la coma cap a l’esquerra. En comptem quatre. El signe és positiu perquè anem cap a l’esquerra, així que l’exponent és +4.","En el ejemplo de 52 000, cada flecha representa un salto de la coma hacia la izquierda. Contamos cuatro. El signo es positivo porque vamos hacia la izquierda, así que el exponente es +4.","In the 52,000 example, each arrow shows one jump of the decimal point to the left. There are four jumps. Moving left gives a positive sign, so the exponent is +4."],
+ step5:["Anotem el nombre. Escrivim el coeficient davant del × 10 i hi posem l’exponent.","Anotamos el número. Escribimos el coeficiente delante de × 10 y ponemos el exponente.","Write the result. Put the coefficient before × 10 and write the exponent."],
+ step6:["Revisem. Hi ha una sola xifra diferent de zero abans de la coma? Si desfem els salts, recuperem el valor inicial?","Revisamos. ¿Hay una sola cifra distinta de cero antes de la coma? Si deshacemos los saltos, ¿recuperamos el valor inicial?","Check. Is there one non-zero digit before the point? Do you get the original value when you reverse the jumps?"],
+ examplesTitle:["Tres exemples resolts","Tres ejemplos resueltos","Three worked examples"],
+ exampleLarge:["52 000. El 5 és la primera xifra diferent de zero. Movem la coma del final fins després del 5: quatre salts a l’esquerra. Escrivim 5,2 × 10⁴. Per revisar-ho, 5,2 × 10 000 = 52 000.","52 000. El 5 es la primera cifra distinta de cero. Movemos la coma del final hasta después del 5: cuatro saltos a la izquierda. Escribimos 5,2 × 10⁴. Para comprobarlo, 5,2 × 10 000 = 52 000.","52,000. The first non-zero digit is 5. Move the point from the end to just after 5: four jumps left. Write 5.2 × 10⁴. Check: 5.2 × 10,000 = 52,000."],
+ exampleSmall:["0,004. El 4 és la primera xifra diferent de zero. Movem la coma fins després del 4: tres salts a la dreta. Escrivim 4 × 10⁻³. Per revisar-ho, 4 ÷ 1 000 = 0,004.","0,004. El 4 es la primera cifra distinta de cero. Movemos la coma hasta después del 4: tres saltos a la derecha. Escribimos 4 × 10⁻³. Para comprobarlo, 4 ÷ 1 000 = 0,004.","0.004. The first non-zero digit is 4. Move the point to just after 4: three jumps right. Write 4 × 10⁻³. Check: 4 ÷ 1,000 = 0.004."],
+ exampleZero:["5 = 5 × 10⁰ · Cap salt. Com que 10⁰ = 1, 5 × 1 = 5.","5 = 5 × 10⁰ · Ningún salto. Como 10⁰ = 1, 5 × 1 = 5.","5 = 5 × 10⁰ · No jumps. Since 10⁰ = 1, 5 × 1 = 5."],
+ jumpTheory:["Aprèn els sis passos","Aprende los seis pasos","Learn the six steps"],
+ jumpGame:["Ves al joc","Ir al juego","Go to the game"],
+ courseHome:["Tots els materials de 2n d’ESO","Todos los materiales de 2.º de ESO","All Year 2 materials"],
+
+ gameTitle:['Mou la coma!','¡Mueve la coma!','Move the dot!'],
+ intro:["Supera cinc nivells. Cada sis encerts puges de nivell. Tens sis errades per a tota la partida.","Supera cinco niveles. Cada seis aciertos subes de nivel. Tienes seis errores para toda la partida.","Beat five levels. Every six correct answers takes you to the next level. You have six mistakes for the whole game."],
+ levelLabel:['Nivell','Nivel','Level'],
+ levels:[["Compta els salts","Cuenta los saltos","Count the jumps"],["Recorda els salts","Recuerda los saltos","Remember the jumps"],["Nombres més llargs","Números más largos","Longer numbers"],["Escriu l’exponent","Escribe el exponente","Type the exponent"],["Escales extremes","Escalas extremas","Extreme scales"]],
+ counter:['Repte','Reto','Challenge'],
+ normal:['Escriu en notació científica','Escribe en notación científica','Write in scientific notation'],
+ expand:['Recupera el nombre decimal','Recupera el número decimal','Recover the decimal number'],
+ repair:['Ajusta el coeficient','Ajusta el coeficiente','Fix the coefficient'],
+ left:['← Esquerra','← Izquierda','← Left'],right:['Dreta →','Derecha →','Right →'],
+ reset:['Torna a l’inici del repte','Vuelve al inicio del reto','Reset this challenge'],
+ powerLabel:['Quin exponent manté el valor original?','¿Qué exponente mantiene el valor original?','Which exponent keeps the original value?'],
+ hintLabel:['Obre una pista','Abre una pista','Open a hint'],
+ check:['Comprova','Comprueba','Check'],next:['Repte següent →','Siguiente reto →','Next challenge →'],
+ result:['Veure el resultat','Ver el resultado','See result'],replay:['Torna a jugar','Vuelve a jugar','Play again'],
+ finishTitle:["Has superat el joc!","¡Has superado el juego!","You beat the game!"],
+ finishText:["Has resolt els 30 reptes dels cinc nivells.","Has resuelto los 30 retos de los cinco niveles.","You solved all 30 challenges across five levels."],
+ reflect:['Tria una jugada i explica per què l’exponent ha canviat o s’ha mantingut.','Elige una jugada y explica por qué el exponente ha cambiado o se ha mantenido.','Choose one move and explain why the exponent changed or stayed the same.'],
+ guideLabel:['Consulta les regles i un exemple','Consulta las reglas y un ejemplo','Check the rules and an example'],
+ guideText:['Imagina la coma com un cursor. Per escriure en notació científica, deixa una sola xifra diferent de zero abans de la coma. Cada pas cap a l’esquerra suma 1 a l’exponent i cada pas cap a la dreta en resta 1. Així es manté el valor.',
+ 'Imagina la coma como un cursor. Para escribir en notación científica, deja una sola cifra distinta de cero antes de la coma. Cada paso a la izquierda suma 1 al exponente y cada paso a la derecha resta 1. Así se mantiene el valor.',
+ 'Think of the decimal point as a cursor. For scientific notation, leave one non-zero digit before it. Each move left adds 1 to the exponent and each move right subtracts 1. This keeps the value the same.'],
+ guideExample:['52 000 = 5,2 × 10⁴. En sentit invers, mou la coma quatre posicions a la dreta.','52 000 = 5,2 × 10⁴. En sentido invers, mueve la coma cuatro posiciones a la derecha.','52,000 = 5.2 × 10⁴. To go back, move the point four places right.'],
+ readExample:['Es llegeix «cinc coma dos per deu elevat a quatre».','Se lee «cinco coma dos por diez elevado a cuatro».','Read it as “five point two times ten to the power of four”.'],
+ hintNormal:['Situa la coma just després de la primera xifra diferent de zero. Comptar els passos t’ajuda a deduir l’exponent.',
+ 'Sitúa la coma justo después de la primera cifra distinta de cero. Contar los pasos te ayuda a deducir el exponente.',
+ 'Put the point just after the first non-zero digit. Count the moves to work out the exponent.'],
+ hintExpand:['Si l’exponent és positiu, mou-te a la dreta. Si és negatiu, mou-te a l’esquerra. El valor absolut indica quants passos cal fer.',
+ 'Si el exponente es positivo, muévete a la derecha. Si es negativo, muévete a la izquierda. El valor absoluto indica cuántos pasos debes dar.',
+ 'For a positive exponent, move right. For a negative exponent, move left. The absolute value tells you how many steps to take.'],
+ hintRepair:['Comença amb l’exponent donat i ajusta’l cada cop que mous la coma.','Empieza con el exponente indicado y ajústalo cada vez que muevas la coma.','Start from the given exponent. Adjust it whenever you move the point.'],
+ badPosition:['Revisa la posició de la coma.','Revisa la posición de la coma.','Check the position of the decimal point.'],
+ badPower:['La coma és al lloc correcte. Revisa amb quina potència de deu conserves el valor.','La coma está en el lugar correcto. Revisa con qué potencia de diez conservas el valor.','The point is in the right place. Check which power of ten keeps the value.'],
+ win:['Correcte! Has guanyat una estrella.','¡Correcto! Has ganado una estrella.','Correct! You earned a star.'],
+ readout:['Valor que es llegeix','Valor que se lee','Number on the rail'],
+ light:['Velocitat aproximada de la llum (m/s)','Velocidad aproximada de la luz (m/s)','Approximate speed of light (m/s)'],
+ hair:['Gruix d’un cabell (m)','Grosor de un pelo (m)','Width of a hair (m)']
+};
+const maxMistakes=6;
+const roundCount=6;
+const ranges=[
+ {powers:[-2,-1,0,1,2,3],minDigits:1,maxDigits:2},
+ {powers:[-3,-2,-1,1,2,4],minDigits:2,maxDigits:2},
+ {powers:[-5,-4,-3,3,4,5],minDigits:3,maxDigits:4},
+ {powers:[-6,-5,-4,3,5,6],minDigits:3,maxDigits:4},
+ {powers:[-9,-8,-7,7,8,9],minDigits:4,maxDigits:5}
+];
+const randomInt=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+const seenNumbers=new Set();
+let questions=[];
+let level=0;
+let laughAudio;
+let mistakes=0;
+function randomQuestion(power,minDigits,maxDigits){
+ const count=randomInt(minDigits,maxDigits);
+ const floor=10**(count-1);
+ const size=9*floor;
+ const offset=randomInt(0,size-1);
+ for(let attempt=0;attempt<size;attempt++){
+  const digits=String(floor+(offset+attempt)%size).replace(/0+$/,'');
+  const point=power+1;
+  const start=point<=0?'0.'+'0'.repeat(-point)+digits:
+   point>=digits.length?digits.padEnd(point,'0'):digits.slice(0,point)+'.'+digits.slice(point);
+  if(!seenNumbers.has(start)){
+   seenNumbers.add(start);
+   return {kind:'normal', start, power:0};
+  }
+ }
+ return randomQuestion(power,maxDigits+1,maxDigits+1);
+}
+function makeQuestions(level){
+ const {powers,minDigits,maxDigits}=ranges[level];
+ const order=[...powers];
+ for(let i=order.length-1;i>0;i--){
+  const j=randomInt(0,i);
+  [order[i],order[j]]=[order[j],order[i]];
+ }
+ return order.map(power=>randomQuestion(power,minDigits,maxDigits));
+}
+function renderSkull(){
+ for(let i=0;i<maxMistakes;i++) $('skullPart'+i).dataset.revealed=String(i<mistakes);
+ $('skullStatus').textContent=tr('skullErrors')+' · '+mistakes+' / '+maxMistakes;
+}
+let lang = 0;
+let index = 0;
+let round;
+let position;
+let selected;
+let solved;
+let finished;
+let score;
+const tr = key => copy[key][lang];
+const separator = () => lang===2 ? '.' : ',';
+function numberAt(digits, at) {
+ const integer = digits.slice(0,at).replace(/^0+(?=\d)/,'');
+ const fraction = digits.slice(at).replace(/0+$/,'');
+ return integer + (fraction ? separator()+fraction : '');
+}
+function powerText(power) {
+ return String(power).replace(/[0-9-]/g,character=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[character] || '⁻');
+}
+function currentLevel() {return questions;}
+function prepare(question) {
+ const [integer,fraction=''] = question.start.split('.');
+ const padding = question.kind==='expand' ? Math.max(0,1-integer.length-question.power) : 0;
+ const digits = '0'.repeat(padding)+integer+fraction;
+ const start = padding+integer.length;
+ const target = question.kind==='expand' ? start+question.power : digits.search(/[1-9]/)+1;
+ const cells = digits.padEnd(Math.max(digits.length,target), '0');
+ return {...question,cells,start,target,digits,
+  expectedPower:question.power+start-target};
+}
+function paintRail() {
+ const rail = $('rail');
+ rail.style.setProperty('--count',round.cells.length);
+ rail.style.setProperty('--pos',position);
+ $('marker').textContent=separator();
+ $('readout').textContent=tr('readout')+' · '+numberAt(round.cells,position);
+ const distance=position-round.start;
+ $('jumpCounter').textContent=jumpLabel[lang]+' · '+Math.abs(distance)+(distance<0?' ←':distance>0?' →':'');
+ $('jumpCounter').hidden=level>0;
+ $('left').disabled=solved || position===1;
+ $('right').disabled=solved || position===round.cells.length;
+ $('reset').disabled=solved;
+}
+function buildRail() {
+ const rail=$('rail');
+ const cells=Array.from(round.cells,(digit,index)=>{
+  const cell=document.createElement('span');
+  cell.className=index>=round.digits.length ? 'cell pad' : 'cell';
+  cell.textContent=digit;
+  return cell;
+ });
+ rail.replaceChildren(...cells,$('marker'));
+ paintRail();
+}
+function buildPowers() {
+ $('typedGroup').hidden=level<3;
+ $('powers').hidden=level>=3;
+ $('powerEntry').disabled=solved;
+ if(level>=3) return;
+ const options=[...new Set([round.expectedPower-1,round.expectedPower,round.expectedPower+1,-round.expectedPower,0])].sort((a,b)=>a-b);
+ $('powers').replaceChildren(...options.map(power=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='button secondary';
+  button.textContent='10'+powerText(power);
+  button.setAttribute('aria-pressed',String(power===selected));
+  button.disabled=solved;
+  button.addEventListener('click',()=>{
+   selected=power;
+   for(const peer of $('powers').children) peer.setAttribute('aria-pressed',String(peer===button));
+   feedback('');
+  });
+  return button;
+ }));
+}
+function feedback(key) {
+ const element=$('gameFeedback');
+ element.textContent=key ? tr(key) : '';
+ element.className='feedback '+(key==='win'?'good':key?'bad':'');
+ element.dataset.key=key;
+}
+const demos = [
+ {digits:'52000',start:5,target:1,power:4,coefficient:'5.2'},
+ {digits:'0004',start:1,target:4,power:-3,coefficient:'4'}
+];
+let demoCase=0,demoStep=0;
+function renderDemo() {
+ const demo=demos[demoCase], done=demoStep===Math.abs(demo.power);
+ const position=demo.start+Math.sign(demo.target-demo.start)*demoStep;
+ const raw=demo.digits.slice(0,position)+separator()+demo.digits.slice(position);
+ $('demoNumber').textContent=done
+  ? tr('demoAnswer')+' · '+demo.coefficient.replace('.',separator())+' × 10'+powerText(demo.power)
+  : raw+' · '+tr('demoCount')+' '+demoStep+' / '+Math.abs(demo.power);
+ $('demoSmall').textContent='0'+separator()+'004';
+ $('demoBig').setAttribute('aria-pressed',String(demoCase===0));
+ $('demoSmall').setAttribute('aria-pressed',String(demoCase===1));
+ $('demoBack').disabled=demoStep===0;
+ $('demoNext').disabled=done;
+}
+for(const [i,id] of ['demoBig','demoSmall'].entries()) $(id).addEventListener('click',()=>{
+ demoCase=i;demoStep=0;renderDemo();
+});
+$('demoBack').addEventListener('click',()=>{if(demoStep>0)demoStep--;renderDemo();if($('demoBack').disabled)$('demoNext').focus();});
+$('demoNext').addEventListener('click',()=>{if(demoStep<Math.abs(demos[demoCase].power))demoStep++;renderDemo();if($('demoNext').disabled)$('demoBack').focus();});
+function renderText() {
+ for(const id of ["discoverTitle","discoverIntro","qObserve","hObserve","qPredict","hPredict","qExplain","hExplain","revealPattern","revealEarth","revealHair","stemDiscovery","jumpDiscovery"]) $(id).textContent=tr(id);
+ for(const id of ["theoryIntro","formulaText","earthTitle","earthValue","hairTitle","hairValue","step2","signLarge","signSmall","signMiddle","signPlus","signMinus","signZero","step3","moveIntro","moveLeft","moveRight","moveNone","demoTitle","demoIntro","demoBack","demoNext"]) $(id).textContent=tr(id);
+ renderDemo();
+ visualLabels.forEach((labels,i)=>{$('stepName'+(i+1)).textContent=labels[lang];});
+ for(const mark of document.querySelectorAll('[data-decimal]')) mark.textContent=separator();
+ for(const id of ["theoryTitle","theoryIntro","formulaText","stepsTitle","step1","step2","step3","step4","step5","step6","examplesTitle","exampleLarge","exampleSmall","exampleZero","jumpTheory","jumpGame","courseHome"]) $(id).textContent=tr(id);
+ $('courseGame').textContent=tr('gameTitle');
+ for(const id of ['gameTitle','intro','left','right','reset','powerLabel','hintLabel','check','finishTitle','finishText','reflect','replay','guideLabel','guideText','guideExample','readExample']) $(id).textContent=tr(id);
+ for(const id of ['startGame','skullTitle','skullHint','typedPower','closeOver']) $(id).textContent=tr(id);
+ if(!round) return;
+ renderSkull();
+ const total = roundCount;
+ $('currentLevelLabel').textContent=tr('levelLabel')+' '+(level+1)+' / '+ranges.length+' · '+copy.levels[level][lang];
+ $('counter').textContent=tr('counter')+' '+Math.min(index+1,total)+' / '+total;
+ $('score').textContent='★ '+score+' / '+(total*ranges.length);
+ $('progress').max=total;
+ $('progress').value=Math.min(index+(solved?1:0),total);
+ $('finishTitle').textContent=tr(mistakes===maxMistakes?'skullLost':'finishTitle');
+ $('finishText').textContent=mistakes===maxMistakes?tr('skullSolution')+' · '+numberAt(round.cells,round.target)+' × 10'+powerText(round.expectedPower):tr('finishText');
+ $('finish').hidden=!finished;
+ $('round').hidden=finished;
+ if(finished) return;
+ $('mission').textContent=tr(round.kind);
+ const original=numberAt(round.digits,round.start);
+ $('goal').textContent=(round.context?tr(round.context)+' · ':'')+original+
+  (round.kind==='normal'?'':' × 10'+powerText(round.power));
+ $('hintText').textContent=tr({normal:'hintNormal',expand:'hintExpand',repair:'hintRepair'}[round.kind]);
+ $('powerGroup').hidden=round.kind==='expand';
+ $('next').textContent=tr(index+1===total?(level+1===ranges.length?'result':'levelUp'):'next');
+ $('next').hidden=!solved;
+ $('check').hidden=solved;
+ paintRail();
+}
+function loadRound() {
+ round=prepare(currentLevel()[index]);
+ position=round.start;
+ selected=null;
+ $('powerEntry').value='';
+ solved=false;
+ $('hint').open=false;
+ feedback('');
+ buildRail();
+ buildPowers();
+ renderText();
+}
+function start() {
+ level=0;
+ questions=makeQuestions(level);
+ mistakes=0;
+ $('gameBoard').hidden=false;
+ index=0;
+ score=0;
+ finished=false;
+ loadRound();
+}
+function move(delta) {
+ if(solved) return;
+ position=Math.min(round.cells.length,Math.max(1,position+delta));
+ feedback('');
+ paintRail();
+}
+function setLanguage(next) {
+ lang=next;
+ document.documentElement.lang=['ca','es','en'][lang];
+ document.title=tr('gameTitle')+' · Scienceduca';
+ document.querySelector('.skip').textContent=['Salta al contingut','Saltar al contenido','Skip to content'][lang];
+ document.querySelector('.back').textContent=['2n d’ESO','2.º de ESO','Year 2'][lang];
+ $('language').setAttribute('aria-label',['Idioma','Idioma','Language'][lang]);
+ for(const [i,button] of [...document.querySelectorAll('[data-lang]')].entries()) button.setAttribute('aria-pressed',String(i===lang));
+ renderText();
+ feedback($('gameFeedback').dataset.key);
+}
+for(const [index, button] of [...document.querySelectorAll('[data-lang]')].entries()) button.addEventListener('click',()=>setLanguage(index));
+$('startGame').addEventListener('click',()=>{
+ start();
+ $('mission').setAttribute('tabindex','-1');
+ $('mission').focus();
+});
+$('left').addEventListener('click',()=>move(-1));
+$('right').addEventListener('click',()=>move(1));
+$('moves').addEventListener('keydown',event=>{
+ if(!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+ event.preventDefault();
+ const delta=event.key==='ArrowLeft'?-1:1;
+ move(delta);
+ const target=$(delta<0?'left':'right');
+ (target.disabled?$(delta<0?'right':'left'):target).focus();
+});
+$('reset').addEventListener('click',()=>{
+ position=round.start;
+ selected=null;
+ $('powerEntry').value='';
+ feedback('');
+ buildPowers();
+ paintRail();
+});
+$('check').addEventListener('click',()=>{
+ if(solved) return;
+ if(level>=3){
+  const exponent=$('powerEntry').value.trim().replace('−','-');
+  if(!/^[+-]?\d+$/.test(exponent)) return feedback('missingTyped');
+  selected=Number(exponent);
+ }else if(selected===null) return feedback('missingPower');
+ if(position!==round.target || selected!==round.expectedPower){
+  mistakes++;
+  renderSkull();
+  feedback(position!==round.target?'badPosition':'badPower');
+  if(mistakes===maxMistakes){
+   finished=true;
+   renderText();
+   showGameOver();
+  }
+  return;
+ }
+ solved=true;
+ score++;
+ feedback('win');
+ buildPowers();
+ renderText();
+ $('next').focus();
+});
+$('next').addEventListener('click',()=>{
+ if(!solved) return;
+ index++;
+ if(index===currentLevel().length && level+1===ranges.length) {
+  finished=true;
+  renderText();
+  $('finishTitle').focus();
+ } else {
+  if(index===roundCount){
+   level++;
+   index=0;
+   questions=makeQuestions(level);
+  }
+  loadRound();
+  $('mission').setAttribute('tabindex','-1');
+  $('mission').focus();
+ }
+});
+$('replay').addEventListener('click',()=>{
+ start();
+ $('mission').setAttribute('tabindex','-1');
+ $('mission').focus();
+});
+function showGameOver(){
+ $('gameOver').showModal();
+ if(window.speechSynthesis && window.SpeechSynthesisUtterance){
+  const line=new window.SpeechSynthesisUtterance('Game over! Ha, ha, ha!');
+  line.lang='en-US';
+  line.pitch=.75;
+  window.speechSynthesis.speak(line);
+ }
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio) return;
+ try{
+  laughAudio=new Audio();
+  const now=laughAudio.currentTime;
+  for(let i=0;i<5;i++){
+   const time=now+i*.22;
+   const voice=laughAudio.createOscillator(), volume=laughAudio.createGain();
+   voice.type='triangle';
+   voice.frequency.setValueAtTime(172-i*10,time);
+   voice.frequency.exponentialRampToValueAtTime(98-i*6,time+.16);
+   volume.gain.setValueAtTime(.001,time);
+   volume.gain.exponentialRampToValueAtTime(.13,time+.035);
+   volume.gain.exponentialRampToValueAtTime(.001,time+.17);
+   voice.connect(volume).connect(laughAudio.destination);
+   voice.start(time);
+   voice.stop(time+.18);
+  }
+ }catch{}
+}
+function dismissGameOver(){
+ if($('gameOver').open) $('gameOver').close();
+}
+$('gameOver').addEventListener('keydown',event=>{
+ event.preventDefault();
+ dismissGameOver();
+});
+$('gameOver').addEventListener('click',dismissGameOver);
+$('gameOver').addEventListener('close',()=>{
+ window.speechSynthesis?.cancel();
+ if(laughAudio){laughAudio.close().catch(()=>{});laughAudio=null;}
+ $('finishTitle').focus();
+});
+setLanguage(0);
+</script></body></html>
