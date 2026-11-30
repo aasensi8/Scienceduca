@@ -183,30 +183,19 @@
 }
 .states .page-intro { max-width: none; }
 .states .page-intro > p { max-width: 70ch; }
-.states .lesson-grid { grid-template-columns: minmax(0, 1fr); }
-.states .lesson-grid > article > p,
-.states .lesson-grid > article > details { max-width: 72ch; }
-.states .lesson-grid > article > .theory-art,
-.states .lesson-grid > article > canvas,
-.states .lesson-grid > article > .lesson-photo { max-width: 30rem; }
-
-@media (min-width: 740px) {
-  .states :is(#teoria, #estats) .lesson-grid > article {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 36%);
-    grid-template-rows: auto 1fr;
-    gap: .5rem clamp(1rem, 3vw, 2rem);
-    align-items: start;
-  }
-  .states :is(#teoria, #estats) .lesson-grid > article > h3,
-  .states :is(#teoria, #estats) .lesson-grid > article > p {
-    grid-column: 1;
-  }
-  .states .lesson-grid > article > :is(.theory-art, canvas) {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    margin: 0;
-  }
+.states .polar-intro {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.states .polar-intro img {
+  aspect-ratio: 16 / 9;
+  max-height: none;
+}
+.states .lesson-grid > article {
+  padding: clamp(.9rem, 2vw, 1.5rem);
+}
+.states .lesson-grid > article > h3 {
+  overflow-wrap: break-word;
 }
 </style>
 <script>
