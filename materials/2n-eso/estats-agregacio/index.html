@@ -141,20 +141,37 @@
  <polyline points="55,20 111,42 200,42 267,118 322,118 370,140" fill="none" stroke="#226b86" stroke-width="4" stroke-linejoin="round"/>
  
  </svg><figcaption>Aigua a 1 atm · condensació a 100 °C i solidificació a 0 °C.</figcaption></figure></article></div>
-<article id="simulacio-canvis" class="lesson-extension"><h3>Simulació · Corba d’escalfament</h3><p>Selecciona la substància. Mou el cursor de temps o reprodueix la corba per veure la temperatura i els estats presents. El temps és relatiu.</p>
-<div class="thermal-controls">
-<label>Substància <select id="thermal-substance"><option value="water">Aigua</option><option value="ethanol">Etanol</option></select></label>
-<label>Temps relatiu <input id="thermal-time" type="range" min="0" max="100" step="1" value="0"></label>
-<button id="thermal-play" type="button">Reprodueix</button>
-</div><p><output id="thermal-output" for="thermal-time thermal-substance"></output></p>
-<figure class="phase-visual"><svg class="thermal-curve" viewBox="0 0 400 180" aria-hidden="true" focusable="false">
- <path d="M55 16V142H376" fill="none" stroke="#525762" stroke-width="1.5"/>
- <path d="M55 42H370M55 118H370" stroke="#91919a" stroke-dasharray="4 4"/>
- <text x="48" y="46" text-anchor="end">100</text><text x="48" y="122" text-anchor="end">0</text>
- <text x="58" y="13" text-anchor="start">Temperatura (°C)</text><text x="218" y="170" text-anchor="middle">Temps</text>
- <polyline points="55,140 103,118 158,118 225,42 314,42 370,20" fill="none" stroke="#a93647" stroke-width="4" stroke-linejoin="round"/>
- <circle id="thermal-point" cx="55" cy="140" r="6" fill="#16293a" stroke="white" stroke-width="2"/>
- </svg><figcaption>Posició del punt al llarg de la corba d’escalfament.</figcaption></figure></article>
+<article id="simulacio-canvis" class="lesson-extension">
+<h3>Simulador de corbes d’escalfament</h3>
+<p>Observa com canvien la temperatura i el moviment de les partícules mentre s’escalfa una substància a pressió constant.</p>
+<div class="heating-layout">
+<div class="heating-side">
+<div class="heating-controls">
+<label for="substanceSelect">Selecciona la substància</label>
+<select id="substanceSelect">
+<option value="water">Aigua (H₂O)</option>
+<option value="ethanol">Etanol</option>
+<option value="iso">Alcohol isopropílic</option>
+</select>
+<div class="heating-buttons">
+<button type="button" id="startBtn">Inicia</button>
+<button type="button" id="pauseBtn" disabled>Pausa</button>
+<button type="button" id="resetBtn">Reinicia</button>
+</div>
+</div>
+<div class="heating-vessel">
+<div class="heating-beaker"><canvas id="particleCanvas" width="300" height="300" aria-label="Model de partícules al recipient"></canvas></div>
+<div id="heater" class="heat-source" aria-hidden="true"></div>
+</div>
+<div class="heating-readouts"><p class="heating-temperature">T = <span id="tempDisplay">−20</span> °C</p><p id="phaseDisplay" role="status">Estat: sòlid</p></div>
+</div>
+<figure class="heating-chart">
+<h4>Temperatura en funció del temps</h4>
+<div class="heating-plot"><canvas id="graphCanvas" aria-label="Corba d’escalfament amb els trams de fusió i ebullició"></canvas></div>
+<figcaption><span>Temperatura (°C)</span><span>Temps simulat (s)</span></figcaption>
+</figure>
+</div>
+</article>
 <article id="exemple-etanol" class="lesson-extension"><h3>Exemple · Escalfament de l’etanol</h3>
 <figure class="phase-visual"><svg class="thermal-curve" viewBox="0 0 400 180" aria-hidden="true" focusable="false">
  <path d="M55 16V142H376" fill="none" stroke="#525762" stroke-width="1.5"/>
@@ -331,6 +348,28 @@
 .thermal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .thermal-controls label { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .states .thermal-controls button { margin: 0; }
+
+.heating-layout { display: grid; grid-template-columns: minmax(16rem, 19rem) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2rem); margin-top: 1rem; }
+.heating-side { display: grid; gap: .9rem; }
+.heating-controls { display: grid; gap: .55rem; background: var(--soft); border: 1px solid var(--line); border-radius: .75rem; padding: .85rem; }
+.heating-controls select { width: 100%; min-height: 44px; padding: .35rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: .45rem; font: inherit; }
+.heating-buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
+.states .heating-buttons button { margin: 0; flex: 1 1 auto; min-height: 44px; padding: .4rem .55rem; }
+.states .heating-buttons button:not(:first-child) { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.states .heating-buttons button:disabled { opacity: .48; cursor: default; }
+.heating-vessel { width: min(100%, 300px); margin-inline: auto; }
+.heating-beaker { border: 3px solid #687c88; border-top: 0; border-radius: 0 0 .7rem .7rem; overflow: hidden; background: #e7eef0; }
+.states .heating-beaker canvas { margin: 0; background: none; }
+.heat-source { height: .6rem; margin-top: .3rem; border-radius: 50%; opacity: .1; background: #ef5960; }
+.heat-source.active { opacity: 1; box-shadow: 0 0 1rem #ff6c54; }
+.heating-readouts { text-align: center; padding: .55rem; background: var(--soft); border-radius: .65rem; }
+.states .heating-readouts p { margin: 0; }
+.heating-temperature { font-size: 1.3rem; font-variant-numeric: tabular-nums; font-weight: 750; }
+.heating-chart { min-width: 0; margin: 0; }
+.heating-plot { height: clamp(19rem, 42vw, 34rem); margin-top: .65rem; background: #fbf7f0; border: 1px solid var(--line); border-radius: .65rem; overflow: hidden; }
+.states .heating-plot canvas { width: 100%; height: 100%; margin: 0; background: none; }
+.heating-chart figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 760px) { .heating-layout { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script>
 const lessonLanguages = ['ca','es','en'];
@@ -339,6 +378,7 @@ for (const [ca, es, en] of [["Moviment brownià","Movimiento browniano","Brownia
 for (const [ca, es, en] of [["Justificació dels estats d’agregació","Justificación de los estados de agregación","Explaining the states of matter"],["Com expliquen la forma i el volum la separació, el moviment i les atraccions entre les partícules?","¿Cómo explican la forma y el volumen la separación, el movimiento y las atracciones entre las partículas?","How do particle spacing, movement and attractions explain shape and volume?"],["Sòlids · forma i volum propis","Sólidos · forma y volumen propios","Solids · fixed shape and volume"],["Les partícules són molt juntes. Les atraccions les mantenen al voltant de posicions fixes, on vibren contínuament. Com que no es desplacen lliurement les unes respecte de les altres, el sòlid manté la forma. Com que les partícules continuen molt juntes, el volum és pràcticament constant.","Las partículas están muy juntas. Las atracciones las mantienen alrededor de posiciones fijas, donde vibran continuamente. Como no se desplazan libremente unas respecto de otras, el sólido mantiene la forma. Como las partículas siguen muy juntas, el volumen es prácticamente constante.","The particles are close together. Attractions hold them around fixed positions, where they keep vibrating. They cannot move freely past one another, so the solid keeps its shape. They stay close together, so its volume stays almost the same."],["Líquids · volum propi i forma variable","Líquidos · volumen propio y forma variable","Liquids · fixed volume and changing shape"],["Les partícules són molt juntes i s’atrauen, però es poden desplaçar les unes respecte de les altres. Això permet que el líquid flueixi i adopti la forma del recipient. Les partícules es mantenen a prop, de manera que el volum és pràcticament constant.","Las partículas están muy juntas y se atraen, pero pueden desplazarse unas respecto de otras. Así, el líquido fluye y adopta la forma del recipiente. Las partículas se mantienen cerca, por lo que el volumen es prácticamente constante.","The particles are close together and attract each other, but they can move past one another. The liquid flows and takes the shape of its container. The particles stay close, so its volume stays almost the same."],["Gasos · forma i volum variables","Gases · forma y volumen variables","Gases · changing shape and volume"],["Les partícules estan molt separades i es mouen en totes direccions entre xocs. En un gas poc dens, les atraccions són febles. Les partícules s’escampen fins a ocupar tot l’espai disponible i, si comprimim el gas, es poden acostar. Per això el gas adopta la forma del recipient i el seu volum pot variar.","Las partículas están muy separadas y se mueven en todas direcciones entre choques. En un gas poco denso, las atracciones son débiles. Las partículas se dispersan hasta ocupar todo el espacio disponible y, si comprimimos el gas, se pueden acercar. Por eso el gas adopta la forma del recipiente y su volumen puede variar.","The particles are far apart and move in all directions between collisions. Attractions are weak in a low-density gas. Particles spread out to fill the available space and can move closer together when the gas is compressed. So a gas takes the shape of its container and can change volume."],["I el plasma?","¿Y el plasma?","What about plasma?"],["Si un gas rep prou energia, alguns àtoms poden perdre electrons. Així es pot formar un plasma, que conté ions i electrons lliures. El Sol i els llamps en són exemples.","Si un gas recibe suficiente energía, algunos átomos pueden perder electrones. Así puede formarse un plasma, que contiene iones y electrones libres. El Sol y los rayos son ejemplos.","If a gas gets enough energy, some atoms can lose electrons. This can form a plasma, which contains ions and free electrons. The Sun and lightning are examples."],["Per què es fonen els sòlids?","¿Por qué se funden los sólidos?","Why do solids melt?"],["El gel es fon a 0 °C i el ferro a més de 1.500 °C, a pressió atmosfèrica normal. Com relacionaries aquesta diferència amb la unió entre les partícules? Fes servir les idees de vibració, energia i temperatura de fusió.","El hielo se funde a 0 °C y el hierro a más de 1.500 °C a presión atmosférica normal. ¿Cómo relacionarías esta diferencia con la unión entre las partículas? Usa las ideas de vibración, energía y temperatura de fusión.","At normal atmospheric pressure, ice melts at 0 °C and iron melts above 1,500 °C. How could you link this difference to how the particles are held together? Use the ideas of vibration, energy and melting point."],["En escalfar un sòlid, les partícules vibren més. Durant la fusió, l’energia absorbida permet que deixin les posicions fixes i es moguin les unes respecte de les altres. Les forces d’unió ajuden a explicar per què la temperatura de fusió depèn de la substància.","Al calentar un sólido, las partículas vibran más. Durante la fusión, la energía absorbida permite que dejen sus posiciones fijas y se muevan unas respecto de otras. Las fuerzas de unión ayudan a explicar por qué la temperatura de fusión depende de la sustancia.","When a solid is heated, its particles vibrate more. During melting, the energy absorbed allows them to leave their fixed positions and move past one another. The forces holding the particles together help explain why different substances have different melting points."],["Font didàctica · Justificació dels estats d’agregació","Fuente didáctica · Justificación de los estados de agregación","Teaching source · Explaining the states of matter"],["Gravat d’un atomitzador de perfum antic","Grabado de un atomizador de perfume antiguo","Engraving of a vintage perfume atomizer"],["Atomitzador de perfum (1875)","Atomizador de perfume (1875)","Perfume atomizer (1875)"],["Justificació","Justificación","Explanation"]]) lessonCopy.set(ca, [ca, es, en]);
 for (const [ca, es, en] of [["Temperatura i pressió","Temperatura y presión","Temperature and pressure"],["Temperatura","Temperatura","Temperature"],["Pressió","Presión","Pressure"],["La temperatura es relaciona amb l’energia cinètica mitjana de les partícules. En un gas, com més alta és la temperatura, més ràpid es mouen de mitjana.","La temperatura se relaciona con la energía cinética media de las partículas. En un gas, cuanto más alta es la temperatura, más rápido se mueven de media.","Temperature is related to the average kinetic energy of the particles. In a gas, the higher the temperature, the faster the particles move on average."],["Les escales Celsius i Kelvin tenen intervals iguals. Per passar de graus Celsius a kelvins, suma 273,15. Per fer el camí invers, resta 273,15.","Las escalas Celsius y Kelvin tienen intervalos iguales. Para pasar de grados Celsius a kelvin, suma 273,15. Para hacer el camino inverso, resta 273,15.","The Celsius and Kelvin scales have equal intervals. To convert degrees Celsius to kelvins, add 273.15. To convert back, subtract 273.15."],["La pressió és la força perpendicular per unitat de superfície (p = F/A). En un gas, els xocs amb les parets exerceixen aquesta força. La pressió depèn de la freqüència dels xocs i de l’impuls que es transfereix en cada xoc.","La presión es la fuerza perpendicular por unidad de superficie (p = F/A). En un gas, los choques con las paredes ejercen esa fuerza. La presión depende de la frecuencia de los choques y del impulso que se transfiere en cada choque.","Pressure is the force acting at right angles per unit area (p = F/A). In a gas, collisions with the walls exert this force. Pressure depends on how often particles hit the walls and on how much momentum they transfer in each collision."],["La unitat del SI és el pascal (Pa). Una atmosfera estàndard equival a 101 325 Pa (1 atm = 101 325 Pa).","La unidad del SI es el pascal (Pa). Una atmósfera estándar equivale a 101 325 Pa (1 atm = 101 325 Pa).","The SI unit is the pascal (Pa). One standard atmosphere equals 101,325 Pa (1 atm = 101,325 Pa)."],["Fletxes més llargues · més velocitat de mitjana.","Flechas más largas · mayor velocidad media.","Longer arrows · higher average speed."],["Els xocs contra les parets produeixen pressió.","Los choques contra las paredes producen presión.","Collisions with the walls produce pressure."],["Partícules juntes que vibren en posicions fixes.","Partículas juntas que vibran en posiciones fijas.","Closely packed particles vibrate in fixed positions."],["Partícules juntes que es poden desplaçar.","Partículas juntas que pueden desplazarse.","Closely packed particles can move past one another."],["Partícules separades que ocupen tot el recipient.","Partículas separadas que ocupan todo el recipiente.","Particles are far apart and fill the container."],["Practica les conversions","Practica las conversiones","Practise converting units"],["Converteix 20 °C a K i 2,3 atm a Pa.","Convierte 20 °C a K y 2,3 atm a Pa.","Convert 20 °C to K and 2.3 atm to Pa."],["20 °C = 293,15 K. A partir de 2,3 atm, obtenim aproximadament 2,33 × 10⁵ Pa.","20 °C = 293,15 K. A partir de 2,3 atm, obtenemos aproximadamente 2,33 × 10⁵ Pa.","20 °C = 293.15 K. A pressure of 2.3 atm is about 2.33 × 10⁵ Pa."],["Font didàctica · Temperatura i pressió","Fuente didáctica · Temperatura y presión","Teaching source · Temperature and pressure"],["Un flascó de perfum polvoritza una boira fina en una aula.","Un frasco de perfume pulveriza una niebla fina en un aula.","A perfume bottle sprays a fine mist in a classroom."]]) lessonCopy.set(ca, [ca, es, en]);
 for (const [ca, es, en] of [["Granulació de la superfície visible del Sol","Granulación de la superficie visible del Sol","Granulation on the visible surface of the Sun"],["Detall de la fotosfera del Sol","Detalle de la fotosfera del Sol","Close-up of the solar photosphere"],["Gel que es fon i ferro fos en un gresol","Hielo que se derrite y hierro fundido en un crisol","Melting ice and molten iron in a crucible"],["Escales Celsius i Kelvin","Escalas Celsius y Kelvin","Celsius and Kelvin scales"],["Ebullició de l’aigua","Ebullición del agua","Water boils"],["Fusió del gel","Fusión del hielo","Ice melts"],["Zero absolut","Cero absoluto","Absolute zero"],["Referència","Referencia","Reference"],["373,15 K","373,15 K","373.15 K"],["273,15 K","273,15 K","273.15 K"],["−273,15 °C","−273,15 °C","−273.15 °C"],["A pressió atmosfèrica normal, entre la fusió del gel i l’ebullició de l’aigua hi ha 100 °C de diferència, és a dir, 100 K. El kelvin és la unitat del SI. Les files indiquen punts de referència, amb espaiat esquemàtic.","A presión atmosférica normal, entre la fusión del hielo y la ebullición del agua hay 100 °C de diferencia, es decir, 100 K. El kelvin es la unidad del SI. Las filas indican puntos de referencia con espaciado esquemático.","At normal atmospheric pressure, the difference between the melting point of ice and the boiling point of water is 100 °C, or 100 K. The kelvin is the SI unit. The reference rows are spaced schematically."],["T (K) = T (°C) + 273,15","T (K) = T (°C) + 273,15","T (K) = T (°C) + 273.15"],["Fusió","Fusión","Melting"],["En absorbir energia, el sòlid perd l’estructura rígida i les partícules poden lliscar les unes respecte de les altres.","Al absorber energía, el sólido pierde la estructura rígida y las partículas pueden deslizarse unas respecto de otras.","As the solid absorbs energy, its rigid structure breaks down and particles can move past one another."],["Vaporització","Vaporización","Vaporization"],["Les partícules passen del líquid al gas. En l’evaporació surten per la superfície. En l’ebullició es formen bombolles de vapor dins el líquid.","Las partículas pasan del líquido al gas. En la evaporación salen por la superficie. En la ebullición se forman burbujas de vapor dentro del líquido.","Particles move from liquid to gas. In evaporation they leave from the surface. In boiling, bubbles of vapour form inside the liquid."],["Sublimació directa","Sublimación directa","Sublimation"],["El sòlid passa directament a gas en absorbir energia. Un exemple és el gel sec.","El sólido pasa directamente a gas al absorber energía. Un ejemplo es el hielo seco.","The solid absorbs energy and changes directly to gas. Dry ice is an example."],["Solidificació","Solidificación","Freezing"],["En cedir energia, el líquid es torna sòlid i les partícules queden al voltant de posicions fixes.","Al ceder energía, el líquido se vuelve sólido y las partículas quedan alrededor de posiciones fijas.","As the liquid releases energy, it becomes solid and its particles settle around fixed positions."],["Condensació","Condensación","Condensation"],["El gas cedeix energia i les partícules s’apropen fins a formar líquid, com al mirall del bany.","El gas cede energía y las partículas se acercan hasta formar líquido, como en el espejo del baño.","The gas releases energy and its particles come closer together to form a liquid, as on a bathroom mirror."],["Sublimació inversa","Sublimación inversa","Deposition"],["El gas passa directament a sòlid en cedir energia, com quan es forma gebre a partir del vapor d’aigua.","El gas pasa directamente a sólido al ceder energía, como cuando se forma escarcha a partir del vapor de agua.","The gas releases energy and changes directly to a solid, as when frost forms from water vapour."],["Sòlid","Sólido","Solid"],["Líquid","Líquido","Liquid"],["Gas","Gas","Gas"],["Què fan les partícules durant el canvi?","¿Qué hacen las partículas durante el cambio?","What do particles do during a change?"],["Sòlid → Líquid","Sólido → Líquido","Solid → Liquid"],["Líquid → Gas","Líquido → Gas","Liquid → Gas"],["Sòlid → Gas","Sólido → Gas","Solid → Gas"],["Líquid → Sòlid","Líquido → Sólido","Liquid → Solid"],["Gas → Líquid","Gas → Líquido","Gas → Liquid"],["Gas → Sòlid","Gas → Sólido","Gas → Solid"],["Escalfament","Calentamiento","Heating"],["Refredament","Enfriamiento","Cooling"],["Aigua","Agua","Water"],["Etanol","Etanol","Ethanol"],["Temps","Tiempo","Time"],["Temperatura (°C)","Temperatura (°C)","Temperature (°C)"],["Gràfiques dels canvis d’estat","Gráficas de los cambios de estado","Graphs of changes of state"],["Simulació · Corba d’escalfament","Simulación · Curva de calentamiento","Simulation · Heating curve"],["Exemple · Escalfament de l’etanol","Ejemplo · Calentamiento del etanol","Example · Heating ethanol"],["Aigua a 1 atm · fusió a 0 °C i ebullició a 100 °C.","Agua a 1 atm · fusión a 0 °C y ebullición a 100 °C.","Water at 1 atm · melting at 0 °C and boiling at 100 °C."],["Aigua a 1 atm · condensació a 100 °C i solidificació a 0 °C.","Agua a 1 atm · condensación a 100 °C y solidificación a 0 °C.","Water at 1 atm · condensation at 100 °C and freezing at 0 °C."],["Etanol a 1 atm · valors aproximats i temps esquemàtics.","Etanol a 1 atm · valores aproximados y tiempos esquemáticos.","Ethanol at 1 atm · approximate temperatures and illustrative times."],["Selecciona la substància. Mou el cursor de temps o reprodueix la corba per veure la temperatura i els estats presents. El temps és relatiu.","Selecciona la sustancia. Mueve el cursor de tiempo o reproduce la curva para ver la temperatura y los estados presentes. El tiempo es relativo.","Choose a substance. Move the time slider or play the curve to see the temperature and phases present. Time is relative."],["Substància","Sustancia","Substance"],["Temps relatiu","Tiempo relativo","Relative time"],["Reprodueix","Reproduce","Play"],["Pausa","Pausa","Pause"],["Sòlid","Sólido","Solid"],["Fusió · sòlid i líquid","Fusión · sólido y líquido","Melting · solid and liquid"],["Líquid","Líquido","Liquid"],["Ebullició · líquid i gas","Ebullición · líquido y gas","Boiling · liquid and gas"],["Gas","Gas","Gas"],["Quina és la temperatura de fusió? I la d’ebullició?","¿Cuál es la temperatura de fusión? ¿Y la de ebullición?","What are the melting and boiling points?"],["Entre quines temperatures hi ha només etanol líquid?","¿Entre qué temperaturas hay solo etanol líquido?","Between which temperatures is only liquid ethanol present?"],["Quins trams corresponen a un sol estat? Quins mostren dos estats alhora?","¿Qué tramos corresponden a un solo estado? ¿Cuáles muestran dos estados a la vez?","Which parts show one state? Which show two states at the same time?"],["A 1 atm, l’etanol es fon cap als −114 °C i bull cap als 78 °C. Entre aquestes temperatures és líquid. Els trams inclinats corresponen, en ordre, a sòlid, líquid i gas. Als dos replans coexisteixen sòlid i líquid, i líquid i gas, respectivament.","A 1 atm, el etanol se funde cerca de −114 °C y hierve cerca de 78 °C. Entre esas temperaturas es líquido. Los tramos inclinados corresponden, en orden, a sólido, líquido y gas. En las dos mesetas coexisten sólido y líquido, y líquido y gas, respectivamente.","At 1 atm, ethanol melts at about −114 °C and boils at about 78 °C. Between these temperatures it is liquid. The sloping parts show solid, liquid and gas in that order. On the first plateau, solid and liquid coexist. On the second, liquid and gas coexist."],["L’eix horitzontal mostra el temps i el vertical, la temperatura. En els trams inclinats, la temperatura varia dins d’un estat. Als trams horitzontals, en una substància pura a pressió constant, conviuen dos estats mentre la temperatura es manté constant.","El eje horizontal muestra el tiempo y el vertical, la temperatura. En los tramos inclinados, la temperatura cambia dentro de un estado. En los tramos horizontales, en una sustancia pura a presión constante, coexisten dos estados mientras la temperatura permanece constante.","The horizontal axis shows time and the vertical axis shows temperature. On sloping parts the temperature changes within one state. On flat parts, two states of a pure substance coexist at constant pressure while the temperature stays constant."],["Posició del punt al llarg de la corba d’escalfament.","Posición del punto a lo largo de la curva de calentamiento.","Position of the point along the heating curve."],["Font didàctica · Canvis d’estat","Fuente didáctica · Cambios de estado","Teaching source · Changes of state"],["100 °C","100 °C","100 °C"],["373,15 K","373,15 K","373.15 K"],["0 °C","0 °C","0 °C"],["273,15 K","273,15 K","273.15 K"],["−273,15 °C","−273,15 °C","−273.15 °C"],["0 K","0 K","0 K"]]) lessonCopy.set(ca, [ca, es, en]);
+for (const [ca, es, en] of [["Simulador de corbes d’escalfament","Simulador de curvas de calentamiento","Heating curve simulator"],["Observa com canvien la temperatura i el moviment de les partícules mentre s’escalfa una substància a pressió constant.","Observa cómo cambian la temperatura y el movimiento de las partículas mientras se calienta una sustancia a presión constante.","Watch how the temperature and particle motion change as a substance is heated at constant pressure."],["Inicia","Iniciar","Start"],["Pausa","Pausa","Pause"],["Continua","Continuar","Resume"],["Reinicia","Reiniciar","Reset"],["Fusió","Fusión","Melting"],["Ebullició","Ebullición","Boiling"],["Estat: sòlid","Estado: sólido","State: solid"],["Fusió · sòlid i líquid","Fusión · sólido y líquido","Melting · solid and liquid"],["Estat: líquid","Estado: líquido","State: liquid"],["Ebullició · líquid i gas","Ebullición · líquido y gas","Boiling · liquid and gas"],["Estat: gas","Estado: gas","State: gas"],["Selecciona la substància","Selecciona la sustancia","Choose a substance"],["Alcohol isopropílic","Alcohol isopropílico","Isopropyl alcohol"],["Model de partícules al recipient","Modelo de partículas en el recipiente","Particle model in the container"],["Temperatura en funció del temps","Temperatura en función del tiempo","Temperature over time"],["Corba d’escalfament amb els trams de fusió i ebullició","Curva de calentamiento con tramos de fusión y ebullición","Heating curve with melting and boiling sections"],["Temps simulat (s)","Tiempo simulado (s)","Simulated time (s)"],["Aigua (H₂O)","Agua (H₂O)","Water (H₂O)"]]) lessonCopy.set(ca, [ca, es, en]);
 const lessonText = (ca) => lessonCopy.get(ca)?.[lessonLanguages.indexOf(document.documentElement.lang)] ?? ca;
 (() => {
   const main = document.getElementById('main');
@@ -711,59 +751,508 @@ const lessonText = (ca) => lessonCopy.get(ca)?.[lessonLanguages.indexOf(document
 
 <script>
 (() => {
-  const panel = document.getElementById('simulacio-canvis');
-  const substance = document.getElementById('thermal-substance');
-  const slider = document.getElementById('thermal-time');
-  const button = document.getElementById('thermal-play');
-  const marker = document.getElementById('thermal-point');
-  const output = document.getElementById('thermal-output');
-  const labels = panel.querySelectorAll('.thermal-curve text');
-  const x = [55,103,158,225,314,370];
-  const y = [140,118,118,42,42,20];
-  const stages = ["Sòlid","Fusió · sòlid i líquid","Líquid","Ebullició · líquid i gas","Gas"];
-  const points = {water: [0, 100], ethanol: [-114, 78]};
-  let timer = null;
-
-  function render() {
-    const [melting, boiling] = points[substance.value];
-    const values = y.map(height => melting + (118 - height) * (boiling - melting) / 76);
-    values[3] = values[4] = boiling;
-    const position = x[0] + (x[5] - x[0]) * Number(slider.value) / 100;
-    const next = x.findIndex(point => point > position);
-    const step = next < 0 ? 4 : Math.max(0, next - 1);
-    const fraction = (position - x[step]) / (x[step + 1] - x[step]);
-    const temperature = values[step] + (values[step + 1] - values[step]) * fraction;
-    const formatted = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 1}).format(temperature);
-    marker.setAttribute('cx', position);
-    marker.setAttribute('cy', y[step] + (y[step + 1] - y[step]) * fraction);
-    labels[0].textContent = values[3];
-    labels[1].textContent = values[1];
-    output.textContent = formatted + ' °C · ' + lessonText(stages[step]);
-    slider.setAttribute('aria-valuetext', output.textContent);
-    button.textContent = lessonText(timer === null ? "Reprodueix" : "Pausa");
-  }
-
-  slider.addEventListener('input', render);
-  substance.addEventListener('change', render);
-  document.addEventListener('lessonlanguagechange', render);
-  button.addEventListener('click', () => {
-    if (timer !== null) {
-      clearInterval(timer);
-      timer = null;
-    } else {
-      if (Number(slider.value) === 100) slider.value = 0;
-      timer = setInterval(() => {
-        slider.value = Number(slider.value) + 1;
-        if (Number(slider.value) === 100) {
-          clearInterval(timer);
-          timer = null;
-        }
-        render();
-      }, 110);
+    const makeTemperatureFormat = () => new Intl.NumberFormat(document.documentElement.lang, {minimumFractionDigits: 1, maximumFractionDigits: 1});
+    let temperatureFormat = makeTemperatureFormat();
+    const phaseLabels = {"solid":"Estat: sòlid","melting":"Fusió · sòlid i líquid","liquid":"Estat: líquid","boiling":"Ebullició · líquid i gas","gas":"Estat: gas"};
+    function renderLabels() {
+        const label = lessonText(phaseLabels[phase]);
+        const display = document.getElementById('phaseDisplay');
+        if (display.textContent !== label) display.textContent = label;
+        document.getElementById('pauseBtn').textContent = lessonText(isPaused ? "Continua" : "Pausa");
     }
-    render();
-  });
-  render();
+
+    // Configuration for substances (Slower rates & Updated End Temps)
+    const substances = {
+        water: { 
+            name: "Aigua", 
+            mp: 0, 
+            bp: 100, 
+            startT: -20, 
+            endT: 140, // Changed to 140
+            heatRate: 0.1,    // Slower heating
+            latentFusion: 400,
+            latentVap: 600
+        },
+        ethanol: { 
+            name: "Alcohol Etílic", 
+            mp: -114, 
+            bp: 78, 
+            startT: -130, 
+            endT: 120, // Changed to 120
+            heatRate: 0.1,
+            latentFusion: 300,
+            latentVap: 500
+        },
+        iso: { 
+            name: "Alcohol Isopropíl·lic", 
+            mp: -89, 
+            bp: 82.6, 
+            startT: -110, 
+            endT: 130, // Changed to 130
+            heatRate: 0.1,
+            latentFusion: 320,
+            latentVap: 520
+        }
+    };
+
+    // Simulation State
+    let currentSubstanceKey = 'water';
+    let simState = 'idle'; 
+    let isPaused = false;
+    let currentTemp = 0;
+    let timeTick = 0;
+    let phase = 'solid'; 
+    let phaseProgress = 0; 
+    let particles = [];
+    let animationFrameId;
+    let graphData = [];
+    
+    // Particle count
+    const PARTICLE_COUNT = 252;
+
+    // Canvas Setup
+    const pCanvas = document.getElementById('particleCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    const gCanvas = document.getElementById('graphCanvas');
+    const gCtx = gCanvas.getContext('2d');
+
+    function resizeGraphCanvas() {
+        gCanvas.width = gCanvas.parentElement.offsetWidth;
+        gCanvas.height = gCanvas.parentElement.offsetHeight;
+        if(simState !== 'idle' || graphData.length > 0) drawGraph();
+    }
+    window.addEventListener('resize', resizeGraphCanvas);
+    setTimeout(resizeGraphCanvas, 100);
+
+    // Particle Class
+    class Particle {
+        constructor(id) {
+            this.id = id;
+            this.radius = 5.5;
+            
+            // Lattice logic
+            const cols = 14; 
+            const col = id % cols;
+            const row = Math.floor(id / cols);
+            
+            const spacing = 14; 
+            this.homeX = col * spacing + 55;
+            this.homeY = 285 - (row * spacing); // Floor at 300px height
+            
+            this.x = this.homeX;
+            this.y = this.homeY;
+            this.vx = 0;
+            this.vy = 0;
+            this.state = 'S'; 
+            this.color = 'red';
+            this.targetState = 'S';
+        }
+
+        update(temp, currentPhase, progressRatio) {
+            // Determine state logic
+            if (currentPhase === 'solid') {
+                this.targetState = 'S';
+            } else if (currentPhase === 'melting') {
+                if ((this.id / particles.length) < progressRatio) {
+                    this.targetState = 'L';
+                } else {
+                    this.targetState = 'S';
+                }
+            } else if (currentPhase === 'liquid') {
+                this.targetState = 'L';
+            } else if (currentPhase === 'boiling') {
+                if ((this.id / particles.length) < progressRatio) {
+                    this.targetState = 'G';
+                } else {
+                    this.targetState = 'L';
+                }
+            } else if (currentPhase === 'gas') {
+                this.targetState = 'G';
+            }
+
+            this.state = this.targetState;
+
+            // PHYSICS UPDATE BASED ON TEMP
+            
+            if (this.state === 'S') {
+                this.color = '#3b82f6';
+                // Vibration increases with Temp
+                // Kelvin approx base for energy scaling
+                let kelvin = temp + 273;
+                let vibe = kelvin / 600; 
+                
+                this.x = this.homeX + (Math.random() - 0.5) * vibe * 3;
+                this.y = this.homeY + (Math.random() - 0.5) * vibe * 3;
+            } 
+            else if (this.state === 'L') {
+                this.color = '#22c55e';
+                let kelvin = temp + 273;
+                let energy = kelvin / 250; 
+                
+                // Random thermal impulse
+                this.vx += (Math.random() - 0.5) * energy * 0.4;
+                this.vy += (Math.random() - 0.5) * energy * 0.4;
+                this.vy += 0.15; // Gravity
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                this.vx *= 0.90; // Damping
+                this.vy *= 0.90;
+
+                // Walls
+                if (this.y > 290) { this.y = 290; this.vy *= -0.2; }
+                if (this.x < 10) { this.x = 10; this.vx *= -0.4; }
+                if (this.x > 290) { this.x = 290; this.vx *= -0.4; }
+            } 
+            else if (this.state === 'G') {
+                this.color = '#ef4444';
+                
+                // Target speed logic based on Temperature (Kinetic Theory)
+                // Speed is proportional to sqrt(T), but linear approx is fine for sim
+                let targetSpeed = (temp + 273) / 45; 
+                
+                // Initialize if static
+                if (this.vx === 0 && this.vy === 0) {
+                    this.vy = -3; 
+                    this.vx = (Math.random() - 0.5) * 3;
+                }
+
+                // Current speed
+                let speed = Math.sqrt(this.vx*this.vx + this.vy*this.vy);
+                
+                // Adjust speed towards target temperature speed
+                if (speed > 0) {
+                    let scaleFactor = targetSpeed / speed;
+                    // Smooth transition to new thermal speed (simulating collisions/heating)
+                    let alpha = 0.05; // 5% adjustment per frame
+                    let newVx = this.vx * scaleFactor;
+                    let newVy = this.vy * scaleFactor;
+                    
+                    this.vx = this.vx * (1 - alpha) + newVx * alpha;
+                    this.vy = this.vy * (1 - alpha) + newVy * alpha;
+                }
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Walls (Elastic collisions)
+                if (this.y > 290) { this.y = 290; this.vy *= -1; }
+                if (this.y < 10) { this.y = 10; this.vy *= -1; }
+                if (this.x < 10) { this.x = 10; this.vx *= -1; }
+                if (this.x > 290) { this.x = 290; this.vx *= -1; }
+            }
+        }
+
+        draw(ctx) {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+            ctx.stroke();
+            
+            // Simple highlight
+            ctx.beginPath();
+            ctx.arc(this.x - 2, this.y - 2, this.radius/3, 0, Math.PI*2);
+            ctx.fillStyle = 'rgba(255,255,255,0.4)';
+            ctx.fill();
+        }
+    }
+
+    // Init Simulation
+    function initSim() {
+        const sub = substances[currentSubstanceKey];
+        document.getElementById('startBtn').disabled = false;
+        currentTemp = sub.startT;
+        timeTick = 0;
+        phase = 'solid';
+        phaseProgress = 0;
+        graphData = [{t: 0, T: currentTemp, p: 'solid'}];
+        
+        particles = [];
+        let indices = Array.from({length: PARTICLE_COUNT}, (_, i) => i);
+        // Shuffle
+        for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        
+        for(let i=0; i<PARTICLE_COUNT; i++) {
+            particles.push(new Particle(indices[i]));
+        }
+
+        document.getElementById('tempDisplay').innerText = temperatureFormat.format(currentTemp);
+        renderLabels();
+        document.getElementById('heater').classList.remove('active');
+        
+        document.getElementById('pauseBtn').disabled = true;
+        document.getElementById('pauseBtn').innerText = lessonText("Pausa");
+        isPaused = false;
+        
+        resizeGraphCanvas();
+        drawParticles();
+        drawGraph();
+    }
+
+    function updateSim() {
+        if (simState !== 'running') return;
+        
+        if (isPaused) return;
+
+        const sub = substances[currentSubstanceKey];
+        document.getElementById('heater').classList.add('active');
+        timeTick++;
+
+        // Thermodynamics Logic
+        if (phase === 'solid') {
+            currentTemp += sub.heatRate;
+            if (currentTemp >= sub.mp) {
+                currentTemp = sub.mp;
+                phase = 'melting';
+                phaseProgress = 0;
+            }
+        } else if (phase === 'melting') {
+            phaseProgress++;
+            if (phaseProgress >= sub.latentFusion) {
+                phase = 'liquid';
+            }
+        } else if (phase === 'liquid') {
+            currentTemp += sub.heatRate;
+            if (currentTemp >= sub.bp) {
+                currentTemp = sub.bp;
+                phase = 'boiling';
+                phaseProgress = 0;
+            }
+        } else if (phase === 'boiling') {
+            phaseProgress++;
+            if (phaseProgress >= sub.latentVap) {
+                phase = 'gas';
+            }
+        } else if (phase === 'gas') {
+            currentTemp += sub.heatRate;
+            if (currentTemp >= sub.endT) {
+                currentTemp = sub.endT;
+                simState = 'finished';
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('heater').classList.remove('active');
+                document.getElementById('pauseBtn').disabled = true;
+            }
+        }
+
+        let ratio = 0;
+        if (phase === 'melting') ratio = phaseProgress / sub.latentFusion;
+        if (phase === 'boiling') ratio = phaseProgress / sub.latentVap;
+
+        document.getElementById('tempDisplay').innerText = temperatureFormat.format(currentTemp);
+        
+        particles.forEach(p => p.update(currentTemp, phase, ratio));
+        drawParticles();
+
+        if (timeTick % 5 === 0 || simState === 'finished') { 
+            let graphPhase = phase;
+            if (phase === 'melting') graphPhase = 'melting';
+            if (phase === 'boiling') graphPhase = 'boiling';
+            
+            graphData.push({t: timeTick, T: currentTemp, p: graphPhase});
+            drawGraph();
+        }
+
+        renderLabels();
+
+        animationFrameId = requestAnimationFrame(updateSim);
+    }
+
+    function drawParticles() {
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        particles.forEach(p => p.draw(pCtx));
+    }
+
+    function drawGraph() {
+        const sub = substances[currentSubstanceKey];
+        
+        gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+        
+        const padLeft = 50;
+        const padBottom = 40;
+        const padRight = 30;
+        const padTop = 30;
+        
+        const w = gCanvas.width - padLeft - padRight;
+        const h = gCanvas.height - padTop - padBottom;
+
+        // Recalculate maxTime based on potentially new endT
+        const maxTime = (sub.latentFusion + sub.latentVap + ((sub.endT - sub.startT)/sub.heatRate)) * 1.1; 
+        const minTemp = sub.startT - 20;
+        const maxTemp = sub.endT + 20;
+        const tempRange = maxTemp - minTemp;
+
+        // Function to map coords
+        const getX = (t) => padLeft + (t / maxTime) * w;
+        const getY = (T) => padTop + h - ((T - minTemp) / tempRange) * h;
+
+        // 1. Draw Colored Backgrounds
+        if (graphData.length > 1) {
+            for(let i = 0; i < graphData.length - 1; i++) {
+                let p1 = graphData[i];
+                let p2 = graphData[i+1];
+                let x1 = getX(p1.t);
+                let x2 = getX(p2.t);
+                
+                // Color Logic
+                let color = 'rgba(255,255,255,1)';
+                
+                if(p1.p === 'solid') color = 'rgba(219, 234, 254, 0.5)';
+                if(p1.p === 'melting') color = 'rgba(219, 234, 254, 0.8)';
+                if(p1.p === 'liquid') color = 'rgba(220, 252, 231, 0.5)';
+                if(p1.p === 'boiling') color = 'rgba(220, 252, 231, 0.8)';
+                if(p1.p === 'gas') color = 'rgba(254, 226, 226, 0.5)';
+
+                gCtx.fillStyle = color;
+                gCtx.fillRect(x1, padTop, x2 - x1 + 1, h); 
+            }
+        }
+
+        // 2. Axes
+        gCtx.strokeStyle = '#444';
+        gCtx.lineWidth = 2;
+        gCtx.beginPath();
+        gCtx.moveTo(padLeft, padTop);
+        gCtx.lineTo(padLeft, padTop + h);
+        gCtx.lineTo(padLeft + w, padTop + h);
+        gCtx.stroke();
+
+        // 3. Grid & Ticks (Y)
+        gCtx.font = '11px Arial';
+        gCtx.textAlign = 'right';
+        gCtx.textBaseline = 'middle';
+        gCtx.fillStyle = '#555';
+        gCtx.lineWidth = 1;
+
+        for(let i=0; i<=6; i++) {
+            let val = minTemp + (tempRange * (i/6));
+            let y = padTop + h - (h * (i/6));
+            
+            gCtx.strokeStyle = '#e5e7eb';
+            gCtx.beginPath();
+            gCtx.moveTo(padLeft, y);
+            gCtx.lineTo(padLeft + w, y);
+            gCtx.stroke();
+            
+            gCtx.fillText(Math.round(val), padLeft - 8, y);
+        }
+
+        gCtx.textAlign = 'center';
+        gCtx.fillStyle = '#555';
+        const modelSeconds = maxTime / 60;
+        for (let second = 0; second <= modelSeconds; second += 10) {
+            gCtx.fillText(second, getX(second * 60), padTop + h + 14);
+        }
+        gCtx.textAlign = 'right';
+
+        // 4. Zero Degree Line (New)
+        if (minTemp < 0 && maxTemp > 0) {
+            const yZero = getY(0);
+            gCtx.beginPath();
+            gCtx.strokeStyle = '#9ca3af'; // Gray-400
+            gCtx.lineWidth = 1;
+            gCtx.moveTo(padLeft, yZero);
+            gCtx.lineTo(padLeft + w, yZero);
+            gCtx.stroke();
+            
+            gCtx.fillStyle = '#4b5563';
+            gCtx.font = 'bold 10px Arial';
+            gCtx.fillText("0ºC", padLeft - 8, yZero + 3);
+        }
+
+        // 5. Special Labels (MP & BP)
+        const yMP = getY(sub.mp);
+        const yBP = getY(sub.bp);
+
+        gCtx.setLineDash([5, 5]);
+        gCtx.lineWidth = 1;
+        gCtx.font = '11px Arial';
+        
+        // MP Line
+        gCtx.strokeStyle = '#2563eb'; 
+        gCtx.beginPath(); gCtx.moveTo(padLeft, yMP); gCtx.lineTo(padLeft+w, yMP); gCtx.stroke();
+        
+        // BP Line
+        gCtx.strokeStyle = '#dc2626'; 
+        gCtx.beginPath(); gCtx.moveTo(padLeft, yBP); gCtx.lineTo(padLeft+w, yBP); gCtx.stroke();
+        
+        gCtx.setLineDash([]);
+
+        // Labels text
+        gCtx.fillStyle = '#1e40af';
+        gCtx.fillText(lessonText('Fusió') + ` (${new Intl.NumberFormat(document.documentElement.lang).format(sub.mp)} °C)`, padLeft + w - 10, yMP - 5);
+        gCtx.fillStyle = '#991b1b';
+        gCtx.fillText(lessonText('Ebullició') + ` (${new Intl.NumberFormat(document.documentElement.lang).format(sub.bp)} °C)`, padLeft + w - 10, yBP - 5);
+
+        // 6. Plot Line
+        if (graphData.length > 0) {
+            gCtx.beginPath();
+            gCtx.strokeStyle = '#ad1e2b'; 
+            gCtx.lineWidth = 3;
+            gCtx.lineCap = 'round';
+            gCtx.lineJoin = 'round';
+
+            graphData.forEach((p, i) => {
+                let x = getX(p.t);
+                let y = getY(p.T);
+                if (i === 0) gCtx.moveTo(x, y);
+                else gCtx.lineTo(x, y);
+            });
+            gCtx.stroke();
+        }
+    }
+
+    // BUTTON HANDLERS
+    document.getElementById('startBtn').addEventListener('click', () => {
+        if(simState === 'running') return;
+        if(simState === 'finished') initSim();
+        document.getElementById('startBtn').disabled = true;
+        simState = 'running';
+        isPaused = false;
+        document.getElementById('pauseBtn').disabled = false;
+        document.getElementById('pauseBtn').innerText = lessonText("Pausa");
+        updateSim();
+    });
+
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+        isPaused = !isPaused;
+        if (isPaused) {
+            cancelAnimationFrame(animationFrameId);
+            document.getElementById('heater').classList.remove('active');
+        } else {
+            animationFrameId = requestAnimationFrame(updateSim);
+        }
+        renderLabels();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        simState = 'idle';
+        cancelAnimationFrame(animationFrameId);
+        currentSubstanceKey = document.getElementById('substanceSelect').value;
+        initSim();
+    });
+
+    document.getElementById('substanceSelect').addEventListener('change', (e) => {
+        simState = 'idle';
+        cancelAnimationFrame(animationFrameId);
+        currentSubstanceKey = e.target.value;
+        initSim();
+    });
+
+    document.addEventListener('lessonlanguagechange', () => {
+        temperatureFormat = makeTemperatureFormat();
+        document.getElementById('tempDisplay').textContent = temperatureFormat.format(currentTemp);
+        renderLabels();
+        drawGraph();
+    });
+    initSim();
+
+
 })();
 </script>
 </body></html>
