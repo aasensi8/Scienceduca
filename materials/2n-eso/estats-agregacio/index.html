@@ -57,6 +57,15 @@
 <tr><td><strong>Vaporització</strong><br>Líquid → gas</td><td><strong>Condensació</strong><br>Gas → líquid</td></tr>
 <tr><td><strong>Sublimació directa</strong><br>Sòlid → gas</td><td><strong>Sublimació inversa</strong><br>Gas → sòlid</td></tr>
 </tbody></table>
+<article id="phase-game" hidden aria-labelledby="phase-game-title">
+<h3 id="phase-game-title"></h3>
+<p data-game="instructions"></p>
+<div class="phase-game-terms" role="group"></div>
+<div class="phase-game-routes" role="group"></div>
+<p role="status" aria-atomic="true" data-game="status"></p>
+<button type="button" data-game="reset"></button>
+</article>
+
 <p>A pressió constant, mentre coexisteixen el gel i l’aigua líquida durant la fusió, l’energia que absorbeix la mescla permet el canvi d’estat i la temperatura es manté al voltant de 0 °C en condicions habituals.</p>
 <h3>Dues maneres de vaporitzar-se</h3>
 <div class="lesson-grid two">
@@ -197,6 +206,18 @@
 .states .lesson-grid > article > h3 {
   overflow-wrap: break-word;
 }
+
+.states #phase-game { margin-block: 1.4rem; background: var(--paper); }
+#phase-game[hidden] { display: none; }
+.phase-game-terms { display: flex; flex-wrap: wrap; gap: .5rem; }
+.phase-game-routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem; margin-block: 1rem; }
+.states #phase-game button { margin: 0; min-height: 44px; }
+.states .phase-game-terms button { cursor: grab; }
+.states .phase-game-terms button[aria-pressed="true"] { outline: 3px solid #ffbc76; outline-offset: 3px; }
+.states .phase-game-terms button:disabled { opacity: .7; cursor: default; }
+.states .phase-game-routes button { display: grid; gap: .25rem; border: 1px dashed var(--muted); background: var(--soft); color: var(--ink); }
+.states .phase-game-routes button[data-ready] { border-style: solid; border-color: #9adead; }
+#phase-game [role="status"] { min-height: 1.6em; }
 </style>
 <script>
 const lessonLanguages = ['ca','es','en'];
@@ -436,6 +457,118 @@ const lessonText = (ca) => lessonCopy.get(ca)?.[lessonLanguages.indexOf(document
   renderLanguage();
   map.nextElementSibling.hidden = true;
   map.hidden = false;
+
+  const game = document.getElementById('phase-game');
+  const bank = game.querySelector('.phase-game-terms');
+  const targets = game.querySelector('.phase-game-routes');
+  const status = game.querySelector('[data-game="status"]');
+  const reset = game.querySelector('[data-game="reset"]');
+  const gameCopy = {
+    ca: ['Posa nom als canvis d’estat', 'Arrossega cada nom fins al canvi que li correspon. També pots seleccionar un nom i després prémer el canvi.', 'Noms dels canvis', 'Canvis per completar', 'Per completar', 'Reinicia el joc', 'Prova un altre canvi per a «{term}».', 'Has completat els sis canvis d’estat!', 'Encerts', 'Has seleccionat «{term}». Ara tria un canvi.'],
+    es: ['Pon nombre a los cambios de estado', 'Arrastra cada nombre hasta el cambio que le corresponde. También puedes seleccionar un nombre y después pulsar el cambio.', 'Nombres de los cambios', 'Cambios por completar', 'Por completar', 'Reinicia el juego', 'Prueba otro cambio para «{term}».', '¡Has completado los seis cambios de estado!', 'Aciertos', 'Has seleccionado «{term}». Ahora elige un cambio.'],
+    en: ['Name the changes of state', 'Drag each name to the matching change. You can also select a name and then press the matching change.', 'Names of the changes', 'Changes to complete', 'To complete', 'Restart game', 'Try a different change for “{term}”.', 'You matched all six changes of state!', 'Correct matches', 'You selected “{term}”. Now choose a change.']
+  };
+  const names = new Map();
+  const slots = new Map();
+  const matched = new Set();
+  let selected = null;
+  let wrong = null;
+  let dragging = null;
+
+  function renderGame() {
+    const [title, instructions, bankLabel, routesLabel, empty, restart, retry, complete, score, choose] = gameCopy[document.documentElement.lang] ?? gameCopy.ca;
+    game.querySelector('h3').textContent = title;
+    game.querySelector('[data-game="instructions"]').textContent = instructions;
+    bank.setAttribute('aria-label', bankLabel);
+    targets.setAttribute('aria-label', routesLabel);
+    reset.textContent = restart;
+
+    for (const [key, button] of names) {
+      button.textContent = termLabel(key);
+      button.setAttribute('aria-pressed', String(selected === key));
+      button.disabled = matched.has(key);
+      button.draggable = !button.disabled;
+    }
+    for (const [key, button] of slots) {
+      const [from, to] = routes[key].map(termLabel);
+      button.firstElementChild.textContent = from + ' → ' + to;
+      button.lastElementChild.textContent = matched.has(key) ? '✓ ' + termLabel(key) : empty;
+      button.toggleAttribute('data-ready', matched.has(key));
+    }
+    const progress = score + ': ' + matched.size + '/' + slots.size;
+    status.textContent = matched.size === slots.size ? complete
+      : wrong ? retry.replace('{term}', termLabel(wrong))
+      : selected ? choose.replace('{term}', termLabel(selected)) + ' ' + progress
+      : progress;
+  }
+
+  function placeTerm(key, target) {
+    if (!names.has(key) || matched.has(key) || matched.has(target)) return;
+    if (key === target) {
+      matched.add(key);
+      selected = null;
+      wrong = null;
+    } else {
+      selected = key;
+      wrong = key;
+    }
+    renderGame();
+  }
+
+  function shuffleNames() {
+    const order = [...names.values()];
+    for (let index = order.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [order[index], order[other]] = [order[other], order[index]];
+    }
+    bank.append(...order);
+  }
+
+  for (const key of Object.keys(routes)) {
+    const name = document.createElement('button');
+    name.type = 'button';
+    name.addEventListener('click', () => {
+      selected = selected === key ? null : key;
+      wrong = null;
+      renderGame();
+    });
+    name.addEventListener('dragstart', event => {
+      dragging = key;
+      event.dataTransfer.setData('text/plain', key);
+      event.dataTransfer.effectAllowed = 'move';
+    });
+    name.addEventListener('dragend', () => { dragging = null; });
+    names.set(key, name);
+
+    const slot = document.createElement('button');
+    slot.type = 'button';
+    slot.append(document.createElement('strong'), document.createElement('span'));
+    slot.addEventListener('click', () => placeTerm(selected, key));
+    slot.addEventListener('dragover', event => {
+      if (!dragging || matched.has(key)) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+    });
+    slot.addEventListener('drop', event => {
+      if (!dragging) return;
+      event.preventDefault();
+      placeTerm(dragging, key);
+    });
+    slots.set(key, slot);
+    targets.append(slot);
+  }
+
+  reset.addEventListener('click', () => {
+    matched.clear();
+    selected = wrong = dragging = null;
+    shuffleNames();
+    renderGame();
+    bank.firstElementChild.focus();
+  });
+  document.addEventListener('lessonlanguagechange', renderGame);
+  shuffleNames();
+  renderGame();
+  game.hidden = false;
 })();
 </script>
 </body></html>
