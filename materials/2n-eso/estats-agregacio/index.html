@@ -492,7 +492,7 @@ const lessonText = (ca) => lessonCopy.get(ca)?.[lessonLanguages.indexOf(document
   function renderGame() {
     const [title, instructions, bankLabel, empty, restart, retry, complete, score, choose] = gameCopy[document.documentElement.lang] ?? gameCopy.ca;
     map.querySelector('[data-copy="heading"]').textContent = playing ? title : copy[map.lang].heading;
-    mode.textContent = {ca: 'Joc', es: 'Juego', en: 'Game'}[map.lang];
+    mode.textContent = playing ? copy[map.lang].heading : {ca: 'Joc', es: 'Juego', en: 'Game'}[map.lang];
     mode.setAttribute('aria-pressed', String(playing));
     game.hidden = !playing;
     help.hidden = playing;
