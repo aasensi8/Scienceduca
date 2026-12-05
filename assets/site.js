@@ -1,3 +1,29 @@
+/* Remove the dark chalkboard matte from the original brand artwork. */
+(()=> {
+  const logos=[...document.querySelectorAll('img[src*="scienceduca-banner.png"]')];
+  if(!logos.length)return;
+  const source=new Image();
+  source.onload=()=>{
+    try{
+      const canvas=document.createElement('canvas');
+      canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(source,0,0);
+      const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+      const d=pixels.data;
+      for(let i=0;i<d.length;i+=4){
+        const peak=Math.max(d[i],d[i+1],d[i+2]);
+        const opacity=Math.max(0,Math.min(1,(peak-38)/42));
+        d[i+3]=Math.round(d[i+3]*opacity);
+      }
+      ctx.putImageData(pixels,0,0);
+      const transparent=canvas.toDataURL('image/png');
+      logos.forEach(logo=>{logo.src=transparent;logo.style.mixBlendMode='normal'});
+    }catch(error){console.warn('ScienceEduca logo transparency:',error)}
+  };
+  source.src=logos[0].src;
+})();
+
 document.body.classList.add('js');
 const groups=[...document.querySelectorAll('.nav-group')];
 function closeMenus(){groups.forEach(g=>{g.classList.remove('open');g.querySelector('.nav-toggle').setAttribute('aria-expanded','false')})}
