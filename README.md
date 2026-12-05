@@ -33,6 +33,6 @@ Validació: 12 pàgines a 390, 768 i 1440 píxels; cap desbordament horitzontal 
 
 ## Schrödi
 
-El tutor està disponible als materials i als jocs. A Estats d’agregació ordena les pistes segons l’apartat que l’alumnat té obert. La resta de pàgines ofereixen orientació general per començar una activitat i justificar una resposta. El tutor funciona al navegador amb pistes programades, sense enviar consultes a cap servei.
+El tutor està disponible als materials i als jocs. A Estats d’agregació ordena les pistes segons l’apartat que l’alumnat té obert. A Mou la coma! ofereix pistes sobre la posició de la coma, l’exponent, el pas a decimal i l’ajust d’una expressió. La resta de pàgines ofereixen orientació general per començar una activitat i justificar una resposta. El tutor funciona al navegador amb pistes programades, sense enviar consultes a cap servei.
 
 Per preparar un enllaç d’una activitat avaluable sense tutor, afegiu-hi `?schrodi=off` o `&schrodi=off` si ja conté paràmetres (per exemple, `?apartat=canvis&schrodi=off`). Per desactivar-lo en totes les visites a una pàgina avaluable, afegiu l’atribut `data-schrodi-disabled` a l’etiqueta `<html>` de la pàgina.
