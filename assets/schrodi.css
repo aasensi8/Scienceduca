@@ -83,6 +83,7 @@
 }
 
 #schrodi .schrodi-header {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -95,7 +96,12 @@
 
 #schrodi-title {
   margin: 0 auto 0 0;
-  font: 700 1.25rem/1.2 system-ui, sans-serif;
+  line-height: 1;
+}
+
+#schrodi-title img {
+  display: block;
+  object-fit: contain;
 }
 
 #schrodi .schrodi-close {
@@ -112,7 +118,8 @@
 }
 
 #schrodi .schrodi-content {
-  overflow: auto;
+  min-height: 0;
+  overflow-y: auto;
   overscroll-behavior: contain;
   padding: .9rem;
 }
@@ -124,7 +131,7 @@
 #schrodi .schrodi-topic {
   display: grid;
   gap: .4rem;
-  margin-block: .9rem;
+  margin-block-start: .9rem;
 }
 
 #schrodi .schrodi-topic select {
@@ -133,12 +140,19 @@
   text-overflow: ellipsis;
 }
 
-#schrodi .schrodi-transcript p {
-  margin-block-end: .65rem;
+#schrodi .schrodi-hint:not(:empty) {
+  margin-block-start: .9rem;
   padding: .65rem .75rem;
   background: #342927;
   border-inline-start: 2px solid var(--schrodi-red);
   border-radius: .4rem;
+}
+
+#schrodi .schrodi-actions {
+  flex: none;
+  padding: .65rem .9rem;
+  border-top: 1px solid var(--schrodi-border);
+  background: #2a2120;
 }
 
 #schrodi .schrodi-next {

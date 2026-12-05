@@ -2,20 +2,17 @@ export const copy = {
   ca: {
     open: 'Obre Schrödi', close: 'Tanca Schrödi', language: 'Idioma',
     welcome: 'Soc Schrödi. No et donaré totes les respostes. T’ajudaré a descobrir-les.',
-    choose: 'Amb què et puc ajudar?', next: 'Una altra pista',
-    done: 'Prova d’aplicar les pistes i explica la teva resposta amb les teves paraules.',
+    choose: 'On t’has encallat?', first: 'Mostra una pista', next: 'Pista següent', finish: 'Tanca',
   },
   es: {
     open: 'Abrir Schrödi', close: 'Cerrar Schrödi', language: 'Idioma',
     welcome: 'Soy Schrödi. No te daré todas las respuestas. Te ayudaré a descubrirlas.',
-    choose: '¿En qué puedo ayudarte?', next: 'Otra pista',
-    done: 'Prueba a aplicar las pistas y explica la respuesta con tus palabras.',
+    choose: '¿Dónde te has atascado?', first: 'Ver una pista', next: 'Siguiente pista', finish: 'Cerrar',
   },
   en: {
     open: 'Open Schrödi', close: 'Close Schrödi', language: 'Language',
     welcome: 'I’m Schrödi. I won’t give you all the answers. I’ll help you discover them.',
-    choose: 'What can I help you with?', next: 'Another hint',
-    done: 'Try using the hints to explain the answer in your own words.',
+    choose: 'Where are you stuck?', first: 'Show a hint', next: 'Next hint', finish: 'Close',
   },
 };
 
@@ -29,6 +26,29 @@ export const generalTopics = {
     ca: ['Com justifico la resposta?', 'Tria una observació o una dada del material que puguis citar amb precisió.', 'Completa «Penso que… perquè he observat que…». Quina idea científica relaciona l’observació amb la teva conclusió?'],
     es: ['¿Cómo justifico mi respuesta?', 'Elige una observación o un dato del material que puedas citar con precisión.', 'Completa «Pienso que… porque he observado que…». ¿Qué idea científica relaciona la observación con tu conclusión?'],
     en: ['How do I explain my answer?', 'Find one observation or number from the material that you can quote accurately.', 'Complete “I think that… because I observed that…”. Which scientific idea connects the observation to your conclusion?'],
+  },
+};
+
+const notationTopics = {
+  decimal: {
+    ca: ['On poso la coma?', 'Busca la primera xifra diferent de zero si llegeixes el nombre d’esquerra a dreta.', 'La part que multiplica la potència de 10 ha de ser com a mínim 1 i més petita que 10. On ha de quedar la coma perquè això passi?', 'Comprova-ho amb un altre nombre: a 0,0074, la primera xifra significativa és el 7 i la part decimal que busquem és 7,4. Fes el mateix amb el teu nombre.'],
+    es: ['¿Dónde pongo la coma?', 'Busca la primera cifra distinta de cero al leer el número de izquierda a derecha.', 'La parte que multiplica la potencia de 10 tiene que ser al menos 1 y menor que 10. ¿Dónde tiene que quedar la coma para que eso se cumpla?', 'Compruébalo con otro número: en 0,0074, la primera cifra significativa es el 7 y la parte decimal que buscamos es 7,4. Haz lo mismo con tu número.'],
+    en: ['Where do I put the decimal point?', 'Read the number from left to right and find the first non-zero digit.', 'The number that multiplies the power of 10 must be at least 1 and less than 10. Where does the decimal point need to go?', 'Try a different number: in 0.0074, the first non-zero digit is 7, so the part before the power of 10 is 7.4. Now try this with your number.'],
+  },
+  exponent: {
+    ca: ['Com trobo l’exponent i el signe?', 'Marca on era la coma al principi. Si el nombre és enter, imagina-la just després de l’última xifra.', 'Compta les posicions que ha recorregut la coma. Aquest nombre és el valor absolut de l’exponent.', 'Quan escrius un nombre en notació científica, els salts cap a l’esquerra donen signe positiu i els salts cap a la dreta, negatiu. Si no has fet cap salt, quin exponent et cal?'],
+    es: ['¿Cómo calculo el exponente y su signo?', 'Marca dónde estaba la coma al principio. Si el número es entero, imagínala justo después de la última cifra.', 'Cuenta las posiciones que ha recorrido la coma. Ese número es el valor absoluto del exponente.', 'Al escribir un número en notación científica, los saltos hacia la izquierda dan signo positivo y los saltos hacia la derecha, negativo. Si no has hecho ningún salto, ¿qué exponente necesitas?'],
+    en: ['How do I find the exponent and its sign?', 'Mark where the decimal point started. For a whole number, imagine it just after the last digit.', 'Count how many places the point moved. This gives you the size of the exponent, without its sign.', 'When converting to scientific notation, moves to the left give a positive exponent and moves to the right give a negative one. What exponent do you need if the point did not move?'],
+  },
+  expand: {
+    ca: ['Com torno al nombre decimal?', 'Mira el signe de l’exponent. Multiplicar per aquesta potència de 10 farà el nombre més gran o més petit?', 'Un exponent positiu mou la coma cap a la dreta. Un de negatiu la mou cap a l’esquerra. El valor absolut indica quantes posicions.', 'Si el nombre s’acaba abans que els salts, omple les posicions que falten amb zeros. Torna a llegir el resultat i comprova si s’ha fet més gran o més petit, com esperaves.'],
+    es: ['¿Cómo vuelvo al número decimal?', 'Mira el signo del exponente. ¿Multiplicar por esta potencia de 10 hará el número mayor o menor?', 'Un exponente positivo mueve la coma hacia la derecha. Uno negativo la mueve hacia la izquierda. El valor absoluto indica cuántas posiciones.', 'Si se acaban las cifras antes de completar los saltos, rellena las posiciones que faltan con ceros. Comprueba si el número se ha hecho mayor o menor, como esperabas.'],
+    en: ['How do I write it as a decimal?', 'Look at the sign of the exponent. Will multiplying by this power of 10 make the number larger or smaller?', 'A positive exponent moves the point to the right. A negative one moves it to the left. The size of the exponent tells you how many places.', 'If you run out of digits before finishing the moves, fill the empty places with zeros. Check that the number is larger or smaller as you predicted.'],
+  },
+  repair: {
+    ca: ['Ja tinc un exponent. Com l’ajusto?', 'Parteix de l’exponent que et dona l’exercici. Ha de canviar quan mous la coma. Per què?', 'Cada salt de la coma cap a l’esquerra divideix el primer factor per 10. Què has de fer a l’exponent perquè el producte mantingui el mateix valor?', 'Suma 1 a l’exponent per cada salt cap a l’esquerra i resta’n 1 per cada salt cap a la dreta. Comprova que el primer factor ha quedat entre 1 i 10, sense arribar a 10.'],
+    es: ['Ya tengo un exponente. ¿Cómo lo ajusto?', 'Parte del exponente que te da el ejercicio. Tiene que cambiar al mover la coma. ¿Por qué?', 'Cada salto de la coma hacia la izquierda divide el primer factor por 10. ¿Qué debes hacer con el exponente para que el producto conserve su valor?', 'Suma 1 al exponente por cada salto hacia la izquierda y resta 1 por cada salto hacia la derecha. Comprueba que el primer factor ha quedado entre 1 y 10, sin llegar a 10.'],
+    en: ['I already have an exponent. How do I adjust it?', 'Start with the exponent given in the question. It has to change when you move the point. Why?', 'Each move to the left divides the first factor by 10. How should the exponent change to keep the value of the product the same?', 'Add 1 to the exponent for each move left and subtract 1 for each move right. Check that the first factor is at least 1 and less than 10.'],
   },
 };
 
@@ -58,6 +78,7 @@ const phaseTopics = {
 export function topicsForPage() {
   const phaseLesson = '/materials/2n-eso/estats-agregacio/';
   const path = location.pathname;
+  if (/\/(?:materials\/2n-eso|jocs)\/notacio-cientifica\/(?:index\.html)?$/.test(path)) return notationTopics;
   if (!path.endsWith(phaseLesson) && !path.endsWith(`${phaseLesson}index.html`)) return generalTopics;
 
   const anchor = location.hash.slice(1);

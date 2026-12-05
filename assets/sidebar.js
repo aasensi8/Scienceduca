@@ -1,6 +1,6 @@
 // The shared navigation runs on both resource and game pages.
 if (window.self === window.top) {
-  const tutor = new URL('schrodi.js?v=1', document.currentScript.src);
+  const tutor = new URL('schrodi.js?v=2', document.currentScript.src);
   import(tutor.href).catch(error => console.warn('Schrodi:', error));
 }
 

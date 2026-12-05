@@ -1,4 +1,4 @@
-import { copy, topicsForPage } from './schrodi-pistes.js?v=1';
+import { copy, topicsForPage } from './schrodi-pistes.js?v=2';
 
 if (window.self === window.top && !evaluationMode()) mount();
 
@@ -22,7 +22,7 @@ function mount() {
     </button>
     <dialog id="schrodi-panel" aria-labelledby="schrodi-title">
       <header class="schrodi-header">
-        <h2 id="schrodi-title">Schrödi</h2>
+        <h2 id="schrodi-title"><img alt="Schrödi" width="44" height="44"></h2>
         <label class="schrodi-language"><span></span>
           <select>
             <option value="ca" lang="ca">Català</option>
@@ -35,9 +35,9 @@ function mount() {
       <div class="schrodi-content">
         <p class="schrodi-welcome"></p>
         <label class="schrodi-topic"><span></span><select></select></label>
-        <div class="schrodi-transcript" role="log" aria-live="polite"></div>
-        <div class="schrodi-actions"><button type="button" class="schrodi-next"></button></div>
+        <div class="schrodi-hint" role="status" aria-atomic="true"></div>
       </div>
+      <div class="schrodi-actions"><button type="button" class="schrodi-next"></button></div>
     </dialog>`;
   const launch = root.querySelector('.schrodi-launch');
   const panel = root.querySelector('dialog');
@@ -45,14 +45,15 @@ function mount() {
   const close = root.querySelector('.schrodi-close');
   const welcome = root.querySelector('.schrodi-welcome');
   const topic = root.querySelector('.schrodi-topic select');
-  const transcript = root.querySelector('.schrodi-transcript');
+  const hint = root.querySelector('.schrodi-hint');
   const next = root.querySelector('.schrodi-next');
   const content = root.querySelector('.schrodi-content');
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('./schrodi.css?v=1', import.meta.url);
+  style.href = new URL('./schrodi.css?v=2', import.meta.url);
   style.addEventListener('load', () => { root.hidden = false; }, { once: true });
-  launch.querySelector('img').src = new URL('./favicon-192.png', import.meta.url);
+  const logo = new URL('./favicon-192.png', import.meta.url);
+  for (const image of root.querySelectorAll('img')) image.src = logo.href;
   document.head.append(style);
   document.body.append(root);
 
@@ -60,15 +61,12 @@ function mount() {
   let topics = topicsForPage();
   let hintCount = 0;
 
-  function updateNext() {
-    const hints = topics[topic.value]?.[lang];
-    next.hidden = !hints || hintCount >= hints.length - 1;
-  }
-
-  function message(text, parent = transcript) {
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
-    parent.append(paragraph);
+  function renderHint() {
+    const hints = topics[topic.value][lang].slice(1);
+    const labels = copy[lang];
+    hint.textContent = hints[hintCount - 1] ?? '';
+    if (hintCount === hints.length) next.textContent = labels.finish;
+    else next.textContent = hintCount === 0 ? labels.first : labels.next;
   }
 
   function translate() {
@@ -84,21 +82,13 @@ function mount() {
     topic.previousElementSibling.textContent = labels.choose;
     topic.replaceChildren(...Object.entries(topics).map(([key, data]) => new Option(data[lang][0], key)));
     if (Object.hasOwn(topics, selected)) topic.value = selected;
-    next.textContent = labels.next;
-
-    const rendered = document.createDocumentFragment();
-    const hints = topics[topic.value][lang].slice(1);
-    for (const hint of hints.slice(0, hintCount)) message(hint, rendered);
-    if (hintCount === hints.length) message(labels.done, rendered);
-    transcript.replaceChildren(rendered);
-    updateNext();
+    renderHint();
   }
 
   function resetHints() {
     hintCount = 0;
-    transcript.replaceChildren();
+    renderHint();
     content.scrollTop = 0;
-    updateNext();
   }
 
   function updateContext() {
@@ -106,7 +96,7 @@ function mount() {
     if (Object.keys(currentTopics).join() === Object.keys(topics).join()) return;
     topics = currentTopics;
     topic.value = '';
-    resetHints();
+    hintCount = 0;
     translate();
   }
 
@@ -116,19 +106,18 @@ function mount() {
     translate();
   });
   next.addEventListener('click', () => {
-    const hints = topics[topic.value][lang].slice(1);
-    if (hintCount >= hints.length) return;
-    message(hints[hintCount++]);
-    if (hintCount === hints.length) {
-      message(copy[lang].done);
-      transcript.tabIndex = -1;
-      transcript.focus({ preventScroll: true });
+    const total = topics[topic.value][lang].length - 1;
+    if (hintCount === total) {
+      panel.close();
+      return;
     }
-    updateNext();
+    hintCount += 1;
+    renderHint();
     content.scrollTop = content.scrollHeight;
   });
   launch.addEventListener('click', () => {
     updateContext();
+    resetHints();
     panel.show();
     launch.setAttribute('aria-expanded', 'true');
     topic.focus();
