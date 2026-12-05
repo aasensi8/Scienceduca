@@ -1,0 +1,72 @@
+#exemples-resolts {
+  scroll-margin-top: 1rem;
+}
+
+.theory .worked-examples {
+  display: grid;
+  gap: .85rem;
+  list-style: none;
+  margin: .85rem 0 1.1rem;
+  padding: 0;
+}
+
+.theory .worked-examples > li {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #171717;
+  border: 1px solid #494040;
+  border-inline-start: 3px solid #ff737b;
+  border-radius: .8rem;
+}
+
+.theory .worked-examples h4 {
+  margin: 0;
+  padding: .6rem .9rem;
+  background: #292222;
+  border-bottom: 1px solid #494040;
+  color: #fff3ef;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.theory .worked-examples ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: .88rem .9rem .9rem 2.45rem;
+  column-gap: 2rem;
+  row-gap: .85rem;
+}
+
+.theory .worked-examples ol li {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.theory .worked-examples ol li::marker {
+  color: #ff9a9f;
+  font-weight: 800;
+}
+
+.theory .worked-examples strong {
+  display: block;
+  margin-block-end: .12rem;
+  color: #fff3ef;
+}
+
+.theory .worked-examples .worked-expression {
+  display: inline-block;
+  max-width: 100%;
+  color: #ffd1d3;
+  font: 700 1rem/1.5 ui-monospace, monospace;
+}
+
+@media (max-width: 660px) {
+  .theory .worked-examples ol {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .62rem;
+  }
+}
