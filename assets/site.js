@@ -18,10 +18,10 @@
       }
       ctx.putImageData(pixels,0,0);
       const transparent=canvas.toDataURL('image/png');
-      logos.forEach(logo=>{logo.src=transparent;logo.style.mixBlendMode='normal'});
-    }catch(error){console.warn('ScienceEduca logo transparency:',error)}
+      logos.forEach(logo=>{logo.src=transparent;logo.style.mixBlendMode='normal';logo.style.visibility='visible'});
+    }catch(error){console.warn('ScienceEduca logo transparency:',error);logos.forEach(logo=>logo.style.visibility='visible')}
   };
-  source.src=logos[0].src;
+  source.onerror=()=>logos.forEach(logo=>logo.style.visibility='visible');source.src=logos[0].src;
 })();
 
 document.body.classList.add('js');
@@ -32,4 +32,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeMe
 const menuButton=document.querySelector('[data-menu-toggle]'),nav=document.querySelector('.nav');menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('mobile-open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Tanca el menú':'Obre el menú');menuButton.textContent=open?'×':'☰'});
 const fullButton=document.querySelector('[data-fullscreen]');if(fullButton)fullButton.addEventListener('click',async()=>{const frame=document.querySelector('.game-frame');try{if(frame.requestFullscreen){await frame.requestFullscreen()}else{window.location.href=frame.getAttribute('src')}}catch{document.querySelector('#fullscreen-status').textContent='El navegador no permet la pantalla completa. Pots obrir el joc amb l’enllaç «Obre el joc en una pestanya».'}});
 
-(()=>{const s=document.createElement('script');s.src=new URL('sidebar.js?v=20261205-stable',document.querySelector('script[src*="site.js"]').src).href;document.head.append(s)})();
+(()=>{if(document.querySelector('script[src*="sidebar.js"]'))return;const s=document.createElement('script');s.src=new URL('sidebar.js?v=20261205-paint',document.querySelector('script[src*="site.js"]').src).href;document.head.append(s)})();
