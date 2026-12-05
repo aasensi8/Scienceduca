@@ -34,6 +34,8 @@
     };
   </script>
 
+  <script src="../../../assets/sidebar.js?v=20261205-model-atomic" defer></script>
+
   <!-- Three.js r128 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
@@ -2679,6 +2681,8 @@
           });
 
           window.addEventListener('keydown', (e) => {
+            if (e.target.closest?.('.sc-sidebar, .sc-menu-button')) return;
+
             if (e.key === 'ArrowRight') {
               e.preventDefault();
               const nextIdx = Math.min(TIMELINE_DATA.length - 1, this.activeIndex + 1);
