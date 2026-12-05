@@ -10,3 +10,9 @@
 
 /* The parent link and the disclosure button are separate keyboard targets. */
 .sc-sidebar-parent{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start}.sc-sidebar-parent>a{grid-column:1;grid-row:1}.sc-sidebar details.sc-sidebar-branch{display:contents}.sc-sidebar-branch>summary{grid-column:2;grid-row:1;min-height:44px;justify-content:center;padding:10px;border-radius:7px}.sc-sidebar-branch>summary:hover{background:#48262b!important}.sc-sidebar-branch-items{grid-column:1/-1;margin-left:15px;padding-left:10px;border-left:1px solid #777}.sc-sidebar-branch-items a{font-size:13px}.sc-sidebar-branch:not([open])>.sc-sidebar-branch-items{display:none}
+
+/* Reserve the sidebar gutter before deferred scripts execute; preserve embedded activities. */
+html.sc-nav-prepared .site-header .nav,html.sc-nav-prepared .site-header .mobile-toggle{display:none!important}
+html.sc-nav-prepared body{padding-bottom:72px}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){html.sc-nav-prepared body{padding-left:24px!important}}
+@media print{html.sc-nav-prepared body{padding-left:0!important;padding-bottom:0!important}}
