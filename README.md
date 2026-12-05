@@ -30,3 +30,9 @@ El bàner `assets/scienceduca-banner.png` és un retall directe de la imatge ori
 `site.css`, `activities.css` i `sidebar.css` comparteixen una identitat de pissarra negra, guix blanc i accent vermell. Els colors dels diagrames científics es conserven per mantenir-ne la interpretació. El menú funciona amb hover en ordinador i amb un botó en qualsevol dispositiu, admet teclat i Escape, i marca la pàgina actual. Els jocs incrustats utilitzen el menú de la pàgina contenidora; oberts directament, mostren el seu propi menú.
 
 Validació: 12 pàgines a 390, 768 i 1440 píxels; cap desbordament horitzontal ni error de JavaScript. Comprovats enllaços locals, menú hover/teclat/Escape, conversor de litres i enviament de respostes del laboratori. Les regles i els càlculs de les activitats es mantenen.
+
+## Schrödi
+
+El tutor està disponible als materials i als jocs. A Estats d’agregació ordena les pistes segons l’apartat que l’alumnat té obert. La resta de pàgines ofereixen orientació general per començar una activitat i justificar una resposta. El tutor funciona al navegador amb pistes programades, sense enviar consultes a cap servei.
+
+Per preparar un enllaç d’una activitat avaluable sense tutor, afegiu-hi `?schrodi=off` o `&schrodi=off` si ja conté paràmetres (per exemple, `?apartat=canvis&schrodi=off`). Per desactivar-lo en totes les visites a una pàgina avaluable, afegiu l’atribut `data-schrodi-disabled` a l’etiqueta `<html>` de la pàgina.
